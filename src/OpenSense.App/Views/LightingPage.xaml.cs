@@ -9,6 +9,10 @@ namespace OpenSense.App.Views;
 
 public sealed partial class LightingPage : Page
 {
+    private static readonly SolidColorBrush InactivePillBg = new(Color.FromArgb(0xFF, 0x0A, 0x0C, 0x10));
+    private static readonly SolidColorBrush InactivePillFg = new(Color.FromArgb(0xFF, 0x8A, 0x93, 0xA6));
+    private static readonly SolidColorBrush InactivePillBorder = new(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
+
     private bool _fillingDevices;
 
     public LightingPage()
@@ -26,19 +30,25 @@ public sealed partial class LightingPage : Page
 
     public LightingViewModel ViewModel { get; }
 
-    /// <summary>No more columns than zones, so on a wide window the zones stretch instead of leaving empty columns.</summary>
-    public static int ZoneColumns(int zones) => Math.Max(zones, 1);
+    public static Brush PillBackground(bool selected) =>
+        selected ? AppResourceBrush("AppAccentBrush", InactivePillBg) : InactivePillBg;
 
-    public static SolidColorBrush ZoneBorderBrush(bool selected) =>
-        selected
-            ? new SolidColorBrush(Services.AccentThemeService.CurrentAccentColor)
-            : new SolidColorBrush(Color.FromArgb(0x11, 0xFF, 0xFF, 0xFF));
+    public static Brush PillForeground(bool selected) =>
+        selected ? AppResourceBrush("AppAccentContrastBrush", InactivePillFg) : InactivePillFg;
 
-    private void OnZoneHeaderTapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+    public static Brush PillBorder(bool selected) =>
+        selected ? AppResourceBrush("AppAccentBrush", InactivePillBorder) : InactivePillBorder;
+
+    private static Brush AppResourceBrush(string key, Brush fallback) =>
+        Application.Current.Resources.TryGetValue(key, out var value) && value is Brush brush ? brush : fallback;
+
+    private void OnZonePillClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: int index })
-            ViewModel.SelectedZoneIndex = ViewModel.SelectedZoneIndex == index ? -1 : index;
+            ViewModel.SelectZone(index);
     }
+
+    private void OnAllZonesPillClick(object sender, RoutedEventArgs e) => ViewModel.SelectZone(-1);
 
     /// <summary>SelectorBar takes no items source, so its items follow <see cref="LightingViewModel.Devices"/> here.</summary>
     private void FillDeviceBar()
@@ -68,7 +78,7 @@ public sealed partial class LightingPage : Page
             ViewModel.DeviceIndex = index;
     }
 
-    /// <summary>Swatches are shared by "all zones", "effect colour" and the per-key editor; the owning repeater's Tag says which.</summary>
+    /// <summary>Swatches are shared by static colours, effect colour, and per-key editing; the owning repeater's Tag says which.</summary>
     private void OnSwatchClick(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: Color color } element)
@@ -82,7 +92,7 @@ public sealed partial class LightingPage : Page
                 ViewModel.PaintKeysCommand.Execute(color);
                 break;
             default:
-                ViewModel.SetAllZonesCommand.Execute(color);
+                ViewModel.ApplyStaticColorCommand.Execute(color);
                 break;
         }
     }

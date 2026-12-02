@@ -88,9 +88,9 @@ flowchart LR
   - 2-column radial fan gauge cards (`34 px` tabular RPM, `120 px` inset `FanRotor`, capacity pill).
   - **Direct-manipulation Custom Targets:** Always accessible under the gauges; dragging any manual slider or editing a curve automatically switches `FanControlViewModel.ModeIndex` to `Custom`.
   - Grouped Obsidian settings card (`Anti-throttle`, `CoolBoost`, firmware `Fan curve`, `Hand fans back`) separated by `1 px` hairline dividers.
-- **Lighting ([`LightingPage.xaml`](../src/OpenSense.App/Views/LightingPage.xaml), [`KeyboardPreview.cs`](../src/OpenSense.App/Controls/KeyboardPreview.cs)):**
-  - Device selector header with active mode/zone accent status pill.
-  - Inset `#0A0C10` interactive preview stage: clicking a static keyboard zone in `KeyboardPreview` selects that zone (`LightingViewModel.SelectedZoneIndex`), draws a dashed accent focus ring, and highlights its matching color card below.
+- **Lighting ([`LightingPage.xaml`](../src/OpenSense.App/Views/LightingPage.xaml), [`KeyboardPreview.cs`](../src/OpenSense.App/Controls/KeyboardPreview.cs), [`LIGHTING_UI_REDESIGN.md`](./LIGHTING_UI_REDESIGN.md)):**
+  - Single preview card with `"4-Zone RGB Keyboard"` header, interactive click-to-select subtitle, live status pill (`Zone 1` / `All zones` / `Effect · Breathing`), `#0A0C10` rounded preview inset (dark `#141821` keycaps + zone-coloured strokes + blurred ambient under-glow + live procedural/EC effect preview), and bottom brightness `Segmented` bar.
+  - Full-width Mode Switcher (`Static colours` / `Effect` [/ `Per key`]) above a single contextual control card featuring horizontal zone pills (`Zone 1`–`Zone 4` + `All zones`), 10 OLED swatches + an active colour pill (`● #RRGGBB`) opening the full Ring/RGB/Hex `ColorPicker` flyout, and Smart Brightness Wake from `Off`.
 - **System ([`SystemPage.xaml`](../src/OpenSense.App/Views/SystemPage.xaml)):**
   - All hardware sections (`Keyboard`, `Display`, `Graphics`, `Battery`, `Startup`, `Power`, `BIOS`) consolidated into single grouped Obsidian cards (`GroupedCardStyle`) with hairline dividers (`HairlineDividerStyle`) and a slim `4 px` battery health `ProgressBar`.
 - **Settings ([`SettingsPage.xaml`](../src/OpenSense.App/Views/SettingsPage.xaml)):**

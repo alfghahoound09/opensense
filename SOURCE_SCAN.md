@@ -1,7 +1,7 @@
 # Báo cáo Scan Mã Nguồn: OpenSense
 
 > **Phạm vi scan:** Toàn bộ cấu trúc giải pháp `OpenSense.sln` tại `d:\opensense` (`src/`, `installer/`, `.github/workflows/`, cấu hình gốc và bộ test `tests/OpenSense.Core.Tests/`).  
-> **Phiên bản trong mã nguồn:** `0.3.9` ([Directory.Build.props](file:///D:/opensense/Directory.Build.props)) · **Target Framework:** `net10.0-windows10.0.19041.0`
+> **Phiên bản trong mã nguồn:** `0.3.10` ([Directory.Build.props](file:///D:/opensense/Directory.Build.props)) · **Target Framework:** `net10.0-windows10.0.19041.0`
 
 ---
 
@@ -124,11 +124,11 @@ Windows Service nhẹ gồm 3 file nguồn chính:
   - Nền OLED Obsidian (`#07080B` canvas, `#0B0D12` sidebar/titlebar, `#11141C` card, `#0A0C10` inset well, viền hairline `#11FFFFFF`), hỗ trợ fallback Light mode và HighContrast; chữ số dạng bảng `Tabular` (`tnum`) trên toàn bộ chỉ số nhiệt độ/RPM/tải và chấm trạng thái nhiệt độ theo ngưỡng (`<65 °C` xanh, `65–82 °C` vàng, `>82 °C` đỏ).
   - 5 preset màu nhấn đổi trực tiếp khi đang chạy (`Mono` mặc định, `Crimson`, `Cyan`, `Emerald`, `Violet`) lưu tại `UiSettings.AccentTheme`, cập nhật in-place các `SolidColorBrush` trong `Application.Resources` và phát sự kiện `AccentThemeService.Changed` để các control Win2D (`HistoryChart`, `FanRotor`, `KeyboardPreview`) vẽ lại tức thì (xem chi tiết tại [changes docs/UI_DESIGN_SYSTEM.md](file:///D:/opensense/changes%20docs/UI_DESIGN_SYSTEM.md)).
 - **ViewModels & Views (`ViewModels/`, `Views/`):**
-  - 11 ViewModel (`Battery`, `BiosSettings`, `FanControl`, `GpuClocks`, `Lighting`, `Monitor`, `Settings`, `Shell`, `Startup`, `System`, `Update`) và 5 trang dùng `NavigationCacheMode="Required"`: `DashboardPage` (lưới Bento 3 hàng tách biệt: thẻ nhiệt CPU/GPU + sparkline, thẻ quạt ngang thu gọn, điều khiển Làm mát & Hiệu năng), `FansPage` (đồng hồ quạt 2 cột + kéo thanh trượt tự chuyển sang `Custom`), `LightingPage` (click chọn vùng trực tiếp trên `KeyboardPreview`), `SystemPage` & `SettingsPage` (thẻ gom nhóm phân tách bằng đường hairline).
+  - 11 ViewModel (`Battery`, `BiosSettings`, `FanControl`, `GpuClocks`, `Lighting`, `Monitor`, `Settings`, `Shell`, `Startup`, `System`, `Update`) và 5 trang dùng `NavigationCacheMode="Required"`: `DashboardPage` (lưới Bento 3 hàng tách biệt: thẻ nhiệt CPU/GPU + sparkline, thẻ quạt ngang thu gọn, điều khiển Làm mát & Hiệu năng), `FansPage` (đồng hồ quạt 2 cột + kéo thanh trượt tự chuyển sang `Custom`), `LightingPage` (giao diện 1 thẻ ngữ cảnh nhỏ gọn, xem trước bàn phím 4 vùng có phím tối `#141821` + under-glow + chọn vùng trực tiếp + tự đánh thức độ sáng từ `Off` + nút màu `#RRGGBB` mở bảng chọn màu vòng tròn/RGB/Hex, xem [changes docs/LIGHTING_UI_REDESIGN.md](file:///D:/opensense/changes%20docs/LIGHTING_UI_REDESIGN.md)), `SystemPage` & `SettingsPage` (thẻ gom nhóm phân tách bằng đường hairline).
   - [MainWindow.xaml.cs](file:///D:/opensense/src/OpenSense.App/MainWindow.xaml.cs): Nền Obsidian (`#07080B` / `#0B0D12`), sidebar 216 px tự thu gọn dưới 1024 px kèm thẻ trạng thái phần cứng ở chân sidebar (tên model + nguồn điện/pin), custom `TitleBar`, kích thước tối thiểu 900x640 (mở rộng tối đa 1220x860), giữ nguyên toàn bộ hộp thoại xác nhận nguy hiểm (khởi động lại MUX GPU, hiệu chuẩn pin, cảnh báo ép xung GPU dẫn chiếu issue #17 tại [GpuClocksViewModel.cs](file:///D:/opensense/src/OpenSense.App/ViewModels/GpuClocksViewModel.cs#L145-L146), xác nhận 2 lớp cho BIOS `Dangerous`, nhập mật khẩu BIOS, mở `FileOpenPicker` gắn `AppWindow.Id` để hoạt động khi nâng quyền Portable).
 - **Đa ngôn ngữ (`Localization/`, `Strings/`, `docs/`, `installer/`):**
   - `AppLanguage.cs` hỗ trợ **36 ngôn ngữ** (bao gồm `vi-VN` đã chuẩn hoá thuật ngữ kỹ thuật bản địa, dấu kiểu mới và 100% Unicode NFC, cùng 3 ngôn ngữ RTL `ar-SA`, `fa-IR`, `he-IL`), thiết lập đồng bộ `ApplicationLanguages.PrimaryLanguageOverride`, `SetProcessPreferredUILanguages`, `CultureInfo.DefaultThreadCurrentUICulture`.
-  - 36 thư mục `Resources.resw` (530 chuỗi mỗi ngôn ngữ, gồm `Settings_Accent.Header` / `Settings_Accent.Description`) trong `src/OpenSense.App/Strings/`, 36 file `.nsh` trong `installer/`, và 12 bản dịch `docs/README-*.md` ngoài [README.md](file:///D:/opensense/README.md).
+  - 36 thư mục `Resources.resw` (534 chuỗi mỗi ngôn ngữ, gồm `Settings_Accent.*` và 4 chuỗi `Lighting_*` mới) trong `src/OpenSense.App/Strings/`, 36 file `.nsh` trong `installer/`, và 12 bản dịch `docs/README-*.md` ngoài [README.md](file:///D:/opensense/README.md).
 
 ### 3.4. Bộ cài đặt NSIS & CI/CD
 
