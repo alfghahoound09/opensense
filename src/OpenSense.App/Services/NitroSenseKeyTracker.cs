@@ -10,6 +10,12 @@ internal sealed class NitroSenseKeyTracker : IDisposable
     public const byte HidMarkerByte1 = 0x81;
     public const byte HidMarkerByte2 = 0xFF;
 
+    /// <summary>
+    /// Cross-channel dedupe window between keyboard (E0 75) and Acer vendor HID (81 FF) packets from a single physical
+    /// press. Short enough that a fast deliberate double-tap (~150-250 ms) still dismisses an accidental press.
+    /// </summary>
+    public static readonly TimeSpan DefaultDebounceWindow = TimeSpan.FromMilliseconds(100);
+
     internal static readonly IReadOnlyList<TimeSpan> DefaultRetryDelays =
     [
         TimeSpan.FromSeconds(1),
@@ -20,23 +26,29 @@ internal sealed class NitroSenseKeyTracker : IDisposable
     ];
 
     private readonly object _gate = new();
+    private readonly TimeProvider _time;
     private readonly Action<Action> _dispatch;
     private readonly IReadOnlyList<TimeSpan> _retryDelays;
+    private readonly TimeSpan _debounceWindow;
     private readonly ITimer _retryTimer;
 
     private Action? _retryCallback;
     private long _generation;
     private int _retryIndex;
+    private long _lastPressTimestamp;
+    private bool _hasPressed;
     private bool _enabled;
     private bool _keyDown;
     private bool _disposed;
 
-    public NitroSenseKeyTracker(TimeProvider? time = null, Action<Action>? dispatch = null, IReadOnlyList<TimeSpan>? retryDelays = null)
+    public NitroSenseKeyTracker(TimeProvider? time = null, Action<Action>? dispatch = null,
+        IReadOnlyList<TimeSpan>? retryDelays = null, TimeSpan? debounceWindow = null)
     {
-        var clock = time ?? TimeProvider.System;
+        _time = time ?? TimeProvider.System;
         _dispatch = dispatch ?? (static action => action());
         _retryDelays = retryDelays ?? DefaultRetryDelays;
-        _retryTimer = clock.CreateTimer(OnRetryTimerTick, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        _debounceWindow = debounceWindow ?? DefaultDebounceWindow;
+        _retryTimer = _time.CreateTimer(OnRetryTimerTick, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
 
     public bool IsEnabled
@@ -73,20 +85,27 @@ internal sealed class NitroSenseKeyTracker : IDisposable
         {
             _enabled = false;
             _keyDown = false;
+            _hasPressed = false;
+            _lastPressTimestamp = 0;
             CancelRetryLocked();
         }
     }
 
-    /// <summary>Clears latched key-down state after missed break events (e.g. lock screen or sleep/resume).</summary>
+    /// <summary>Clears latched key-down and debounce state after missed break events (e.g. lock screen or sleep/resume).</summary>
     public void ResetKeyState()
     {
         lock (_gate)
+        {
             _keyDown = false;
+            _hasPressed = false;
+            _lastPressTimestamp = 0;
+        }
     }
 
     /// <summary>
     /// Tracks a raw keyboard make/break event for E0 75.
-    /// Returns true once on the up-to-down transition; held auto-repeat events return false.
+    /// Returns true once on the up-to-down transition when outside the cross-channel debounce window; held auto-repeat
+    /// events return false.
     /// </summary>
     public bool HandleKeyboardInput(ushort makeCode, bool isExtendedE0, bool isKeyUp)
     {
@@ -98,8 +117,31 @@ internal sealed class NitroSenseKeyTracker : IDisposable
             var isDown = !isKeyUp;
             var pressed = isDown && !_keyDown;
             _keyDown = isDown;
-            return pressed;
+            return pressed && TryAcceptPressLocked();
         }
+    }
+
+    /// <summary>
+    /// Tracks packed raw HID reports from <c>RAWHID.bRawData</c> for Acer's NitroSense signature, applying the shared
+    /// cross-channel debounce window so dual keyboard+HID hardware reports cannot double-toggle.
+    /// </summary>
+    public bool HandleHidReports(ReadOnlySpan<byte> payload, int reportSize, int reportCount)
+    {
+        if (!MatchesHidReports(payload, reportSize, reportCount))
+            return false;
+
+        lock (_gate)
+            return TryAcceptPressLocked();
+    }
+
+    private bool TryAcceptPressLocked()
+    {
+        var now = _time.GetTimestamp();
+        if (_hasPressed && _debounceWindow > TimeSpan.Zero && _time.GetElapsedTime(_lastPressTimestamp, now) < _debounceWindow)
+            return false;
+        _lastPressTimestamp = now;
+        _hasPressed = true;
+        return true;
     }
 
     /// <summary>
@@ -203,6 +245,8 @@ internal sealed class NitroSenseKeyTracker : IDisposable
             _disposed = true;
             _enabled = false;
             _keyDown = false;
+            _hasPressed = false;
+            _lastPressTimestamp = 0;
             _generation++;
             _retryCallback = null;
             _retryTimer.Dispose();

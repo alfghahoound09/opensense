@@ -114,6 +114,18 @@ public sealed partial class MainWindow : Window
         };
     }
 
+    /// <summary>Hides the window to the notification area and shows the one-time tray hint if never shown.</summary>
+    public void HideToTray()
+    {
+        AppWindow.Hide();
+        // Once, so that a window that vanishes isn't a surprise.
+        if (!_settings.Current.Ui.TrayHintShown)
+        {
+            _settings.Update(s => s with { Ui = s.Ui with { TrayHintShown = true } });
+            _toasts.Show(Strings.Get("Tray_Hint_Title"), Strings.Get("Tray_Hint_Message"), "trayhint");
+        }
+    }
+
     private void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         if (App.Current.IsExiting)
@@ -121,13 +133,7 @@ public sealed partial class MainWindow : Window
         if (_settings.Current.Ui.CloseToTray && Shell.IsReady)
         {
             args.Cancel = true;
-            AppWindow.Hide();
-            // Once, so that a window that vanishes isn't a surprise.
-            if (!_settings.Current.Ui.TrayHintShown)
-            {
-                _settings.Update(s => s with { Ui = s.Ui with { TrayHintShown = true } });
-                _toasts.Show(Strings.Get("Tray_Hint_Title"), Strings.Get("Tray_Hint_Message"), "trayhint");
-            }
+            HideToTray();
             return;
         }
         args.Cancel = true;

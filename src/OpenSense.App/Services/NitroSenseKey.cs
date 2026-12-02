@@ -274,7 +274,7 @@ public sealed unsafe partial class NitroSenseKey : IDisposable
             var payload = new ReadOnlySpan<byte>(&hid->bRawData, (int)(size - payloadOffset));
             var reportSize = (int)Math.Min(hid->dwSizeHid, (uint)int.MaxValue);
             var reportCount = (int)Math.Min(hid->dwCount, (uint)int.MaxValue);
-            if (NitroSenseKeyTracker.MatchesHidReports(payload, reportSize, reportCount))
+            if (_tracker.HandleHidReports(payload, reportSize, reportCount))
                 Press();
         }
     }

@@ -28,6 +28,7 @@ public partial class App : Application
     private MainWindow? _window;
     private bool _exiting;
     private bool _showPending;
+    private bool _lastWindowVisible;
     private bool _sessionEndedHooked;
 
     public App(LaunchOptions options, SingleInstance instance)
@@ -58,18 +59,25 @@ public partial class App : Application
         _instance.ExitRequested += () => dispatcher.TryEnqueue(Quit);
 
         var nitroSenseKey = Services.GetRequiredService<NitroSenseKey>();
-        nitroSenseKey.Pressed += RequestShowMainWindow;
+        nitroSenseKey.Pressed += RequestToggleMainWindow;
         if (settings.Ui.OpenWithNitroSenseKey)
             nitroSenseKey.Start();
         var shortcut = Services.GetRequiredService<OpenShortcut>();
-        shortcut.Pressed += RequestShowMainWindow;
+        shortcut.Pressed += RequestToggleMainWindow;
         shortcut.Set(settings.Ui.OpenShortcut);
 
         _window = Services.GetRequiredService<MainWindow>();
+        _lastWindowVisible = IsWindowVisible;
         _window.AppWindow.Changed += (_, e) =>
         {
-            if (e.DidVisibilityChange)
+            if (!e.DidVisibilityChange && !e.DidPresenterChange)
+                return;
+            var visible = IsWindowVisible;
+            if (visible != _lastWindowVisible)
+            {
+                _lastWindowVisible = visible;
                 WindowVisibilityChanged?.Invoke();
+            }
         };
         if (_showPending)
         {
@@ -148,6 +156,55 @@ public partial class App : Application
         }
         ShowMainWindow();
     }
+
+    private void RequestToggleMainWindow()
+    {
+        if (_exiting)
+            return;
+        if (_window is null)
+        {
+            _showPending = true;
+            return;
+        }
+        ToggleMainWindow();
+    }
+
+    /// <summary>
+    /// Shows OpenSense when hidden, minimized, or behind another window; hides to tray (or minimizes when
+    /// <see cref="UiSettings.CloseToTray"/> is off) when already active in the foreground.
+    /// </summary>
+    public void ToggleMainWindow()
+    {
+        if (_window is null || _exiting)
+            return;
+
+        var hwnd = new HWND(WinRT.Interop.WindowNative.GetWindowHandle(_window));
+        var isForeground = PInvoke.GetForegroundWindow() == hwnd;
+        var closeToTray = Services.GetRequiredService<SettingsService>().Current.Ui.CloseToTray;
+        var action = WindowTogglePolicy.Decide(
+            _window.AppWindow.IsVisible,
+            IsWindowMinimized(_window),
+            isForeground,
+            _window.Shell.IsReady,
+            closeToTray);
+
+        switch (action)
+        {
+            case WindowToggleAction.HideToTray:
+                _window.HideToTray();
+                break;
+            case WindowToggleAction.Minimize:
+                if (_window.AppWindow.Presenter is OverlappedPresenter presenter)
+                    presenter.Minimize();
+                break;
+            default:
+                ShowMainWindow();
+                break;
+        }
+    }
+
+    private static bool IsWindowMinimized(MainWindow window) =>
+        window.AppWindow.Presenter is OverlappedPresenter presenter && presenter.State == OverlappedPresenterState.Minimized;
 
     public void ShowMainWindow()
     {
@@ -275,8 +332,9 @@ public partial class App : Application
 
     public bool IsExiting => _exiting;
 
-    /// <summary>The main window is on screen (not hidden to the notification area).</summary>
-    public bool IsWindowVisible => _window?.AppWindow.IsVisible == true;
+    /// <summary>The main window is on screen (neither hidden to the notification area nor minimized).</summary>
+    public bool IsWindowVisible => _window is not null
+        && WindowTogglePolicy.IsWindowVisibleOnScreen(_window.AppWindow.IsVisible, IsWindowMinimized(_window));
 
     /// <summary>The main window was shown or hidden (<see cref="IsWindowVisible"/>).</summary>
     public event Action? WindowVisibilityChanged;
