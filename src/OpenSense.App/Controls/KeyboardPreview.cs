@@ -3,8 +3,10 @@ using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Brushes;
 using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.Geometry;
+using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using OpenSense.App.Services;
 using OpenSense.App.ViewModels;
@@ -60,6 +62,7 @@ public sealed partial class KeyboardPreview : CanvasElement
     private readonly List<CanvasGeometry> _keyShapes = [];
     private CanvasGeometry? _shapes;
     private (Size Size, KeyboardLayout Layout, int Zones, CanvasDevice? Device) _shapesFor;
+    private (double OriginX, double OriginY, double Unit, Rect Bounds, double[] Edges, int Zones) _hitGeometry;
 
     public KeyboardPreview()
     {
@@ -83,6 +86,24 @@ public sealed partial class KeyboardPreview : CanvasElement
             _keyShapes.Clear();
         };
         RegisterPropertyChangedCallback(VisibilityProperty, (_, _) => UpdateTicking());
+    }
+
+    protected override void AttachInput(CanvasControl canvas) => canvas.PointerPressed += OnPointerPressed;
+
+    private void OnPointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (Source is not { IsStatic: true, HasZones: true } vm || _hitGeometry.Unit <= 0 || _hitGeometry.Zones <= 1)
+            return;
+        var point = e.GetCurrentPoint(Canvas).Position;
+        var keyX = (point.X - _hitGeometry.OriginX) / _hitGeometry.Unit;
+        var keyY = (point.Y - _hitGeometry.OriginY) / _hitGeometry.Unit;
+        if (keyX < _hitGeometry.Bounds.Left || keyX > _hitGeometry.Bounds.Right || keyY < _hitGeometry.Bounds.Top || keyY > _hitGeometry.Bounds.Bottom)
+            return;
+
+        var zone = 0;
+        while (zone < _hitGeometry.Edges.Length && keyX >= _hitGeometry.Edges[zone])
+            zone++;
+        vm.SelectedZoneIndex = vm.SelectedZoneIndex == zone ? -1 : zone;
     }
 
     public LightingViewModel? Source
@@ -211,6 +232,7 @@ public sealed partial class KeyboardPreview : CanvasElement
         var originY = (size.Height - bounds.Height * unit) / 2 - bounds.Top * unit;
         var shapes = KeyShapes(session, keys, (size, vm.Layout, zones, session.Device), originX, originY, unit);
         var edges = zones == 4 ? FourZoneEdges : [.. Enumerable.Range(1, zones - 1).Select(i => i * MainWidth / zones)];
+        _hitGeometry = (originX, originY, unit, bounds, edges, zones);
         using var light = LightBrush(session, vm, zones, edges, bounds, originX, unit);
 
         // The keys unlit, their light on top, and the light's glow around them.
@@ -223,6 +245,20 @@ public sealed partial class KeyboardPreview : CanvasElement
         session.DrawImage(faded);
         session.FillGeometry(shapes, off);
         session.DrawImage(lit);
+
+        // Dashed accent highlight around the selected zone in interactive static multi-zone mode.
+        if (vm.IsStatic && vm.HasZones && vm.SelectedZoneIndex is >= 0 and var selected && selected < zones)
+        {
+            var leftUnits = selected == 0 ? bounds.Left : edges[selected - 1];
+            var rightUnits = selected == edges.Length ? bounds.Right : edges[selected];
+            var rect = new Rect(
+                originX + leftUnits * unit - 2,
+                originY + bounds.Top * unit - 2,
+                Math.Max(4, (rightUnits - leftUnits) * unit + 4),
+                Math.Max(4, bounds.Height * unit + 4));
+            using var dashStyle = new CanvasStrokeStyle { DashStyle = CanvasDashStyle.Dash, LineJoin = CanvasLineJoin.Round };
+            session.DrawRoundedRectangle(rect, 8, 8, Accent, 1.5f, dashStyle);
+        }
     }
 
     /// <summary>All the keys' outlines as one shape, placed in the control.</summary>

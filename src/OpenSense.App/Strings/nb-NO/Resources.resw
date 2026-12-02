@@ -1666,6 +1666,14 @@ En feil verdi kan hindre den bærbare PC-en i å starte eller kutte den av fra t
     <value>Start på nytt nå</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Aksentfarge</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Uthevingsfarge for aktive kontroller, målere og diagrammer.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Tema</value>
     <comment>Setting: light or dark colours.</comment>

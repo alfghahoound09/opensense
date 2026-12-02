@@ -1669,6 +1669,14 @@ A wrong value can stop the laptop from starting or cut it off from its keyboard,
     <value>Restart now</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Accent colour</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Highlight colour for active controls, gauges and charts.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Theme</value>
     <comment>Setting: light or dark colours.</comment>

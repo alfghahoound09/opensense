@@ -1666,6 +1666,14 @@ Nepareiza vērtība var neļaut klēpjdatoram startēt vai atvienot to no tastat
     <value>Restartēt tūlīt</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Akcenta krāsa</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Izcēluma krāsa aktīvajām vadīklām, rādītājiem un diagrammām.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Dizains</value>
     <comment>Setting: light or dark colours.</comment>

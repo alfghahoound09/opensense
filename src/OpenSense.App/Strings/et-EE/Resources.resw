@@ -1666,6 +1666,14 @@ Vale väärtus võib takistada sülearvuti käivitumist või katkestada ühendus
     <value>Taaskäivita kohe</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Rõhuvärv</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Esiletõstuvärv aktiivsetele juhtelementidele, näidikutele ja graafikutele.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Kujundus</value>
     <comment>Setting: light or dark colours.</comment>

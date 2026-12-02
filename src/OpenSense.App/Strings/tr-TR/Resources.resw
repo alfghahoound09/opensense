@@ -1666,6 +1666,14 @@ Yanlış bir değer dizüstü bilgisayarın açılmasını engelleyebilir veya k
     <value>Şimdi yeniden başlat</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Vurgu rengi</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Etkin denetimler, göstergeler ve grafikler için vurgu rengi.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Tema</value>
     <comment>Setting: light or dark colours.</comment>

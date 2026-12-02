@@ -29,6 +29,17 @@ public sealed partial class LightingPage : Page
     /// <summary>No more columns than zones, so on a wide window the zones stretch instead of leaving empty columns.</summary>
     public static int ZoneColumns(int zones) => Math.Max(zones, 1);
 
+    public static SolidColorBrush ZoneBorderBrush(bool selected) =>
+        selected
+            ? new SolidColorBrush(Services.AccentThemeService.CurrentAccentColor)
+            : new SolidColorBrush(Color.FromArgb(0x11, 0xFF, 0xFF, 0xFF));
+
+    private void OnZoneHeaderTapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: int index })
+            ViewModel.SelectedZoneIndex = ViewModel.SelectedZoneIndex == index ? -1 : index;
+    }
+
     /// <summary>SelectorBar takes no items source, so its items follow <see cref="LightingViewModel.Devices"/> here.</summary>
     private void FillDeviceBar()
     {

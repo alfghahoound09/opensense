@@ -1666,6 +1666,14 @@
     <value>เริ่มใหม่ตอนนี้</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>สีเน้น</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>สีไฮไลต์สำหรับปุ่มควบคุมที่ใช้งานอยู่ มาตรวัด และกราฟ</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>ธีม</value>
     <comment>Setting: light or dark colours.</comment>

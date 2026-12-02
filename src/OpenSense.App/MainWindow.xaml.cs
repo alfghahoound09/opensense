@@ -28,11 +28,12 @@ public sealed partial class MainWindow : Window
     private readonly SettingsService _settings;
     private readonly ToastService _toasts;
 
-    public MainWindow(ShellViewModel shell, UpdateViewModel updates, SettingsService settings, SettingsViewModel settingsPage, SystemViewModel system,
+    public MainWindow(ShellViewModel shell, MonitorViewModel monitor, UpdateViewModel updates, SettingsService settings, SettingsViewModel settingsPage, SystemViewModel system,
         BatteryViewModel battery, StartupViewModel startup, GpuClocksViewModel gpuClocks, BiosSettingsViewModel bios, NavigationService navigation,
         ToastService toasts)
     {
         Shell = shell;
+        Monitor = monitor;
         Updates = updates;
         _settings = settings;
         _toasts = toasts;
@@ -83,7 +84,12 @@ public sealed partial class MainWindow : Window
 
     public ShellViewModel Shell { get; }
 
+    public MonitorViewModel Monitor { get; }
+
     public UpdateViewModel Updates { get; }
+
+    public static Microsoft.UI.Xaml.Media.SolidColorBrush PowerStatusBrush(bool onAc) =>
+        new(onAc ? Windows.UI.Color.FromArgb(255, 0x22, 0xC5, 0x5E) : Windows.UI.Color.FromArgb(255, 0xF5, 0x9E, 0x0B));
 
     /// <summary>Right to left for Arabic, Hebrew and Persian.</summary>
     private static FlowDirection LayoutDirection => AppLanguage.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -105,13 +111,24 @@ public sealed partial class MainWindow : Window
 
     private void ApplyTheme(ElementTheme theme)
     {
-        RootGrid.RequestedTheme = theme;
-        AppWindow.TitleBar.PreferredTheme = theme switch
+        // Default to Deep Dark OLED unless Light mode is explicitly selected.
+        var resolved = theme == ElementTheme.Light ? ElementTheme.Light : ElementTheme.Dark;
+        RootGrid.RequestedTheme = resolved;
+        var titleBar = AppWindow.TitleBar;
+        titleBar.PreferredTheme = resolved == ElementTheme.Light ? TitleBarTheme.Light : TitleBarTheme.Dark;
+        if (resolved == ElementTheme.Light)
         {
-            ElementTheme.Light => TitleBarTheme.Light,
-            ElementTheme.Dark => TitleBarTheme.Dark,
-            _ => TitleBarTheme.UseDefaultAppMode,
-        };
+            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0x11, 0x14, 0x1C);
+            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(20, 0x11, 0x14, 0x1C);
+            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(36, 0x11, 0x14, 0x1C);
+        }
+        else
+        {
+            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0xF3, 0xF4, 0xF6);
+            titleBar.ButtonHoverForegroundColor = Windows.UI.Color.FromArgb(255, 0xFF, 0xFF, 0xFF);
+            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(255, 0x18, 0x1C, 0x27);
+            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(255, 0x1E, 0x23, 0x30);
+        }
     }
 
     /// <summary>Hides the window to the notification area and shows the one-time tray hint if never shown.</summary>

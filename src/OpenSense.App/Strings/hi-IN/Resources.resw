@@ -1666,6 +1666,14 @@
     <value>अभी पुनः प्रारंभ करें</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>एक्सेंट रंग</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>सक्रिय नियंत्रणों, गेज और चार्ट के लिए हाइलाइट रंग।</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>थीम</value>
     <comment>Setting: light or dark colours.</comment>

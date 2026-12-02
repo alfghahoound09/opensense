@@ -2,6 +2,8 @@
 
 Developer reference for how OpenSense toggles its main window when pressing the hardware NitroSense/PredatorSense key or the user-configured global shortcut (`OpenShortcut`).
 
+Mainly in the commmit c0f754146c701d9b62d2efb7ad5232554e3a7280 (opensense key toggling adjustments)
+
 ---
 
 ## 1. Architecture Overview (Why Input Listening Lives in `OpenSense.App`)

@@ -1666,6 +1666,14 @@
     <value>지금 다시 시작</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>강조 색</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>활성 컨트롤, 게이지 및 차트에 사용되는 강조 색상입니다.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>테마</value>
     <comment>Setting: light or dark colours.</comment>

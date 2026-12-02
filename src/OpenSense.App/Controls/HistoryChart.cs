@@ -73,7 +73,7 @@ public sealed partial class HistoryChart : CanvasElement
         {
             if (area is not null)
             {
-                using var fill = Gradient(session, h, 0x55, fade: true);
+                using var fill = AccentFill(session, h);
                 session.FillGeometry(area, fill);
             }
         }
@@ -82,32 +82,22 @@ public sealed partial class HistoryChart : CanvasElement
         {
             if (line is not null)
             {
-                using var style = new CanvasStrokeStyle { LineJoin = CanvasLineJoin.Round };
-                using var stroke = Gradient(session, h, 0xFF, fade: false);
-                session.DrawGeometry(line, stroke, 2f, style);
+                using var style = new CanvasStrokeStyle { LineJoin = CanvasLineJoin.Round, StartCap = CanvasCapStyle.Round, EndCap = CanvasCapStyle.Round };
+                session.DrawGeometry(line, Accent, 2f, style);
             }
         }
     }
 
-    /// <summary>
-    /// Top-to-bottom brush following the temperature scale by height, so the line shifts smoothly from
-    /// cool to hot colours as it rises. With <paramref name="fade"/> it also fades out towards the bottom
-    /// (for the area under the line).
-    /// </summary>
-    private CanvasLinearGradientBrush Gradient(ICanvasResourceCreator creator, float h, byte alpha, bool fade)
+    /// <summary>Vertical gradient under the sparkline using the active accent preset, fading cleanly to transparent.</summary>
+    private CanvasLinearGradientBrush AccentFill(ICanvasResourceCreator creator, float h)
     {
-        const int Samples = 12;
-        var stops = new CanvasGradientStop[Samples + 1];
-        for (var i = 0; i <= Samples; i++)
-        {
-            var position = i / (float)Samples;
-            var color = TemperatureScale.ColorFor(Maximum - position * (Maximum - Minimum));
-            stops[i] = new CanvasGradientStop
-            {
-                Position = position,
-                Color = TemperatureScale.WithAlpha(color, (byte)(fade ? alpha * (1 - position) : alpha)),
-            };
-        }
+        var accent = Accent;
+        CanvasGradientStop[] stops =
+        [
+            new() { Position = 0f, Color = TemperatureScale.WithAlpha(accent, 0x42) },
+            new() { Position = 0.7f, Color = TemperatureScale.WithAlpha(accent, 0x10) },
+            new() { Position = 1f, Color = TemperatureScale.WithAlpha(accent, 0x00) },
+        ];
         return new CanvasLinearGradientBrush(creator, stops) { StartPoint = new Vector2(0, 0), EndPoint = new Vector2(0, h) };
     }
 

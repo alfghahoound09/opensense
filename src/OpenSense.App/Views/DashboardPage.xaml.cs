@@ -33,7 +33,10 @@ public sealed partial class DashboardPage : Page
     public static double FanBoost(int? boost) => boost ?? double.NaN;
 
     public static SolidColorBrush TemperatureBrush(double celsius) =>
-        new(double.IsNaN(celsius) ? UnknownTemperature : TemperatureScale.ColorFor(celsius));
+        new(double.IsNaN(celsius) ? UnknownTemperature : TemperatureScale.StatusColorFor(celsius));
+
+    public static SolidColorBrush PowerBrush(bool onAc) =>
+        new(onAc ? Color.FromArgb(255, 0x22, 0xC5, 0x5E) : Color.FromArgb(255, 0xF5, 0x9E, 0x0B));
 
     public static string LoadDetail(string load, string name) => Strings.Format("Dashboard_LoadDetail", load, name);
 

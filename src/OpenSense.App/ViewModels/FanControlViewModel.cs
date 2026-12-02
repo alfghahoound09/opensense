@@ -263,7 +263,11 @@ public sealed partial class FanControlViewModel : ObservableObject
             custom.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName is nameof(ManualFanViewModel.KindIndex) or nameof(ManualFanViewModel.Percent))
+                {
+                    if (!_loading && Mode != FanControlMode.Custom)
+                        ModeIndex = (int)FanControlMode.Custom;
                     SchedulePush();
+                }
             };
             ManualFans.Add(custom);
         }
@@ -327,7 +331,11 @@ public sealed partial class FanControlViewModel : ObservableObject
         curve.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(CurveFanViewModel.Curve))
+            {
+                if (!_loading && Mode != FanControlMode.Custom)
+                    ModeIndex = (int)FanControlMode.Custom;
                 SchedulePush();
+            }
         };
         return curve;
     }

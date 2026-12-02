@@ -1666,6 +1666,14 @@ Um valor errado pode impedir o notebook de iniciar ou deixá-lo sem teclado, uni
     <value>Reiniciar agora</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Cor de destaque</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Cor de destaque para controles ativos, medidores e gráficos.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Tema</value>
     <comment>Setting: light or dark colours.</comment>

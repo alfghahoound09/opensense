@@ -1666,6 +1666,14 @@ Väärä arvo voi estää kannettavan käynnistymisen tai katkaista sen yhteyden
     <value>Käynnistä uudelleen nyt</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Korostusväri</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Korostusväri aktiivisille säätimille, mittareille ja kaavioille.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Teema</value>
     <comment>Setting: light or dark colours.</comment>

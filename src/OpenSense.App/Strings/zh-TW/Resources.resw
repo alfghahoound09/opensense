@@ -1666,6 +1666,14 @@
     <value>立即重新啟動</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>強調色</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>用於醒目顯示使用中控制項、儀表與圖表的色彩。</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>佈景主題</value>
     <comment>Setting: light or dark colours.</comment>

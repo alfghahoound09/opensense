@@ -54,6 +54,7 @@ public partial class App : Application
 
         // Start key/shortcut listeners before slow window, tray, and notification COM setup at Windows sign-in.
         var settings = Services.GetRequiredService<SettingsService>().Current;
+        AccentThemeService.Apply(settings.Ui.AccentTheme);
         var dispatcher = Services.GetRequiredService<DispatcherQueue>();
         _instance.Activated += () => dispatcher.TryEnqueue(RequestShowMainWindow);
         _instance.ExitRequested += () => dispatcher.TryEnqueue(Quit);

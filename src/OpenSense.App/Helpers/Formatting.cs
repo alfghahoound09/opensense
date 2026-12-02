@@ -38,6 +38,16 @@ public static class TemperatureScale
         (92, Color.FromArgb(255, 0xFF, 0x4D, 0x4D)),
     ];
 
+    /// <summary>
+    /// Semantic thermal status dot colours: Cool (&lt; 65 °C) green, Warm (65–82 °C) amber, Hot (&gt; 82 °C) red.
+    /// </summary>
+    public static Color StatusColorFor(double celsius) => celsius switch
+    {
+        < 65 => Color.FromArgb(255, 0x22, 0xC5, 0x5E),
+        <= 82 => Color.FromArgb(255, 0xF5, 0x9E, 0x0B),
+        _ => Color.FromArgb(255, 0xEF, 0x44, 0x44),
+    };
+
     public static Color ColorFor(double celsius)
     {
         if (celsius <= Stops[0].Celsius)

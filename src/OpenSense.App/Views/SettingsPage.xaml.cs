@@ -29,6 +29,9 @@ public sealed partial class SettingsPage : Page
     /// <summary>The language a language picker entry is written in (the "use system setting" entry is in the app's).</summary>
     public static string TextLanguage(string tag) => tag.Length > 0 ? tag : AppLanguage.Current;
 
+    public static Microsoft.UI.Xaml.Media.SolidColorBrush AccentSwatchBrush(Services.ThemeRgba rgba) =>
+        new(Services.AccentThemeService.ToColor(rgba));
+
     private void OnShortcutKeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (!ViewModel.RecordingShortcut)

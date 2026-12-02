@@ -1666,6 +1666,14 @@ A helytelen érték megakadályozhatja a laptop indulását, vagy elvághatja a 
     <value>Újraindítás most</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Kiemelőszín</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Kiemelőszín az aktív vezérlőkhöz, mérőkhöz és grafikonokhoz.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Téma</value>
     <comment>Setting: light or dark colours.</comment>

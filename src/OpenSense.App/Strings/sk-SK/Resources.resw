@@ -1666,6 +1666,14 @@ Nesprávna hodnota môže zabrániť spusteniu notebooku alebo ho odrezať od kl
     <value>Reštartovať teraz</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Farba zvýraznenia</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Farba zvýraznenia pre aktívne ovládacie prvky, ukazovatele a grafy.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Motív</value>
     <comment>Setting: light or dark colours.</comment>

@@ -30,6 +30,9 @@ public sealed record UiSettings
     /// <summary>0 = follow Windows, 1 = light, 2 = dark.</summary>
     public int Theme { get; init; }
 
+    /// <summary>Accent palette preset id: monochrome (default), crimson, cyan, emerald, or violet.</summary>
+    public string AccentTheme { get; init; } = "monochrome";
+
     /// <summary>The app's language (a Strings folder name such as "de-DE"), or null to follow Windows.</summary>
     public string? Language { get; init; }
 }

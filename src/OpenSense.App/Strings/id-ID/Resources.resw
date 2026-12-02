@@ -1666,6 +1666,14 @@ Nilai yang salah dapat membuat laptop tidak bisa menyala atau memutusnya dari ke
     <value>Mulai ulang sekarang</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Warna aksen</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Warna sorotan untuk kontrol aktif, pengukur, dan grafik.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Tema</value>
     <comment>Setting: light or dark colours.</comment>

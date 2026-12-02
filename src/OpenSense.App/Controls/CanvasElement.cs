@@ -51,6 +51,7 @@ public abstract partial class CanvasElement : UserControl
         if (_canvas is not null)
             return;
         UiSettings.ColorValuesChanged += OnColorValuesChanged;
+        AccentThemeService.Changed += OnAccentThemeChanged;
         _canvas = new CanvasControl { ClearColor = Colors.Transparent };
         _canvas.Draw += (s, args) => OnDraw(args.DrawingSession, s.Size);
         AttachInput(_canvas);
@@ -62,6 +63,7 @@ public abstract partial class CanvasElement : UserControl
         if (_canvas is null)
             return;
         UiSettings.ColorValuesChanged -= OnColorValuesChanged;
+        AccentThemeService.Changed -= OnAccentThemeChanged;
         _root.Children.Remove(_canvas);
         _canvas.RemoveFromVisualTree();
         _canvas = null;
@@ -70,21 +72,25 @@ public abstract partial class CanvasElement : UserControl
     // A new accent colour in Windows; the event comes on a background thread.
     private void OnColorValuesChanged(UISettings sender, object args) => DispatcherQueue.TryEnqueue(Invalidate);
 
-    // Theme-aware colours matching WinUI's text and stroke brushes.
+    private void OnAccentThemeChanged() => DispatcherQueue.TryEnqueue(Invalidate);
+
+    // Theme-aware colours matching the Deep Dark Obsidian tokens and Light fallback.
     protected bool IsLight => ActualTheme == ElementTheme.Light;
 
-    protected Color TextPrimary => IsLight ? Color.FromArgb(0xE4, 0, 0, 0) : Colors.White;
+    protected Color TextPrimary => IsLight ? Color.FromArgb(0xFF, 0x11, 0x14, 0x1C) : Color.FromArgb(0xFF, 0xF3, 0xF4, 0xF6);
 
-    protected Color TextSecondary => IsLight ? Color.FromArgb(0x9E, 0, 0, 0) : Color.FromArgb(0xC5, 0xFF, 0xFF, 0xFF);
+    protected Color TextSecondary => IsLight ? Color.FromArgb(0xFF, 0x5A, 0x63, 0x76) : Color.FromArgb(0xFF, 0x8A, 0x93, 0xA6);
 
-    protected Color TextTertiary => IsLight ? Color.FromArgb(0x72, 0, 0, 0) : Color.FromArgb(0x87, 0xFF, 0xFF, 0xFF);
+    protected Color TextTertiary => IsLight ? Color.FromArgb(0x99, 0x5A, 0x63, 0x76) : Color.FromArgb(0x80, 0x8A, 0x93, 0xA6);
 
-    protected Color Track => IsLight ? Color.FromArgb(0x18, 0, 0, 0) : Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF);
+    protected Color Track => IsLight ? Color.FromArgb(0x18, 0, 0, 0) : Color.FromArgb(0xFF, 0x1E, 0x23, 0x30);
 
-    protected Color GridLine => IsLight ? Color.FromArgb(0x14, 0, 0, 0) : Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF);
+    protected Color GridLine => IsLight ? Color.FromArgb(0x14, 0, 0, 0) : Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF);
 
-    /// <summary>Windows' accent colour in the shade WinUI's accent fill uses: lighter on dark, darker on light.</summary>
-    protected Color Accent => UiSettings.GetColorValue(IsLight ? UIColorType.AccentDark1 : UIColorType.AccentLight2);
+    /// <summary>Active OpenSense accent preset colour (Mono adapts to dark obsidian ink on Light theme).</summary>
+    protected Color Accent => IsLight && AccentThemeService.Current.Id == AccentThemes.DefaultId
+        ? Color.FromArgb(0xFF, 0x11, 0x14, 0x1C)
+        : AccentThemeService.CurrentAccentColor;
 
-    protected Color Surface => IsLight ? Color.FromArgb(0xFF, 0xFB, 0xFB, 0xFB) : Color.FromArgb(0xFF, 0x2B, 0x2B, 0x2B);
+    protected Color Surface => IsLight ? Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0xFF, 0x11, 0x14, 0x1C);
 }

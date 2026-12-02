@@ -1666,6 +1666,14 @@ Un valor incorrecte pot impedir que el portàtil arrenqui o deixar-lo sense tecl
     <value>Reinicia ara</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Color d'accent</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Color de ressaltat per als controls actius, indicadors i gràfics.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Tema</value>
     <comment>Setting: light or dark colours.</comment>

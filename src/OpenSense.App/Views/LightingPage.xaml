@@ -30,7 +30,10 @@
             MaxWidth="{StaticResource PageMaxWidth}"
             Padding="{StaticResource PagePadding}"
             Spacing="16">
-            <TextBlock x:Uid="Lighting_Title" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock
+                x:Uid="Lighting_Title"
+                AutomationProperties.HeadingLevel="Level1"
+                Style="{StaticResource PageTitleStyle}" />
 
             <!-- One light at a time; the bar is filled from ViewModel.Devices in code-behind. -->
             <SelectorBar
@@ -39,42 +42,66 @@
                 SelectionChanged="OnDeviceSelected"
                 Visibility="{x:Bind ViewModel.HasSeveralDevices, Mode=OneWay}" />
 
-            <!-- Preview + brightness -->
-            <Border Padding="24" Style="{StaticResource CardStyle}">
-                <StackPanel Spacing="20">
-                    <controls:KeyboardPreview
-                        Height="230"
-                        Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
-                        Source="{x:Bind ViewModel}"
-                        Visibility="{x:Bind ViewModel.IsKeyboard, Mode=OneWay}" />
-                    <controls:LightBarPreview
-                        Height="120"
-                        Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
-                        Source="{x:Bind ViewModel}"
-                        Visibility="{x:Bind ViewModel.IsLightBar, Mode=OneWay}" />
-                    <controls:LogoPreview
-                        Height="180"
-                        Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
-                        Source="{x:Bind ViewModel}"
-                        Visibility="{x:Bind ViewModel.IsLogo, Mode=OneWay}" />
-                    <!-- Keyboards with a light per key: the preview is also where keys are picked -->
-                    <controls:PerKeyKeyboard
-                        Height="260"
-                        Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
-                        Source="{x:Bind ViewModel}"
-                        Visibility="{x:Bind ViewModel.HasKeys, Mode=OneWay}" />
-                    <Grid ColumnSpacing="16">
+            <!-- Keyboard Preview + Brightness Card -->
+            <Border Padding="20" Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="16">
+                    <Grid>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource CardTitleStyle}"
+                            Text="{x:Bind ViewModel.DeviceDisplayName, Mode=OneWay}" />
+                        <Border HorizontalAlignment="Right" Style="{StaticResource AccentTagStyle}">
+                            <TextBlock
+                                FontSize="11.5"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource AppAccentBrush}"
+                                Text="{x:Bind ViewModel.ActiveSummary, Mode=OneWay}" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Inset dark canvas with soft ambient glow and click-to-select zones -->
+                    <Border Padding="16" Style="{StaticResource InsetContainerStyle}">
+                        <Grid>
+                            <controls:KeyboardPreview
+                                Height="220"
+                                Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
+                                Source="{x:Bind ViewModel}"
+                                Visibility="{x:Bind ViewModel.IsKeyboard, Mode=OneWay}" />
+                            <controls:LightBarPreview
+                                Height="120"
+                                Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
+                                Source="{x:Bind ViewModel}"
+                                Visibility="{x:Bind ViewModel.IsLightBar, Mode=OneWay}" />
+                            <controls:LogoPreview
+                                Height="180"
+                                Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
+                                Source="{x:Bind ViewModel}"
+                                Visibility="{x:Bind ViewModel.IsLogo, Mode=OneWay}" />
+                            <!-- Keyboards with a light per key: the preview is also where keys are picked -->
+                            <controls:PerKeyKeyboard
+                                Height="250"
+                                Revision="{x:Bind ViewModel.PreviewRevision, Mode=OneWay}"
+                                Source="{x:Bind ViewModel}"
+                                Visibility="{x:Bind ViewModel.HasKeys, Mode=OneWay}" />
+                        </Grid>
+                    </Border>
+
+                    <Grid ColumnSpacing="14">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <FontIcon VerticalAlignment="Center" Glyph="&#xE706;" />
+                        <FontIcon
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource ObsidianTextSecondaryBrush}"
+                            Glyph="&#xE706;" />
                         <toolkit:Segmented
                             Grid.Column="1"
                             HorizontalAlignment="Stretch"
                             ItemsSource="{x:Bind ViewModel.BrightnessNames, Mode=OneWay}"
                             SelectedIndex="{x:Bind ViewModel.BrightnessIndex, Mode=TwoWay}" />
                     </Grid>
+
                     <Button
                         x:Uid="Lighting_ApplyToAll"
                         HorizontalAlignment="Right"
@@ -83,6 +110,7 @@
                 </StackPanel>
             </Border>
 
+            <!-- Mode Switcher -->
             <toolkit:Segmented
                 HorizontalAlignment="Stretch"
                 SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}"
@@ -104,7 +132,7 @@
                 </toolkit:SegmentedItem>
             </toolkit:Segmented>
 
-            <!-- A colour per key -->
+            <!-- Per-Key Editor -->
             <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.IsPerKey, Mode=OneWay}">
                 <StackPanel Spacing="14">
                     <TextBlock
@@ -173,7 +201,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- Static zones -->
+            <!-- Static Colours Panel -->
             <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsStatic, Mode=OneWay}">
                 <ItemsRepeater ItemsSource="{x:Bind ViewModel.Zones}" Visibility="{x:Bind ViewModel.HasZones, Mode=OneWay}">
                     <ItemsRepeater.Layout>
@@ -186,13 +214,23 @@
                     </ItemsRepeater.Layout>
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:ZoneViewModel">
-                            <Border Style="{StaticResource CardStyle}">
+                            <Border
+                                Padding="16"
+                                BorderBrush="{x:Bind local:LightingPage.ZoneBorderBrush(Selected), Mode=OneWay}"
+                                Style="{StaticResource CardStyle}">
                                 <StackPanel Spacing="12">
-                                    <Grid>
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource BodyStrongTextBlockStyle}"
-                                            Text="{x:Bind Name}" />
+                                    <Grid Tag="{x:Bind Index}" Tapped="OnZoneHeaderTapped">
+                                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                                            <Ellipse Width="9" Height="9" VerticalAlignment="Center">
+                                                <Ellipse.Fill>
+                                                    <SolidColorBrush Color="{x:Bind ShownColor, Mode=OneWay}" />
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                Text="{x:Bind Name}" />
+                                        </StackPanel>
                                         <ToggleSwitch
                                             MinWidth="0"
                                             HorizontalAlignment="Right"
@@ -203,9 +241,9 @@
                                     </Grid>
                                     <Button
                                         x:Uid="Lighting_ZoneColor"
-                                        Height="44"
+                                        Height="40"
                                         HorizontalAlignment="Stretch"
-                                        CornerRadius="8"
+                                        CornerRadius="10"
                                         IsEnabled="{x:Bind On, Mode=OneWay}"
                                         Style="{StaticResource ColorButtonStyle}">
                                         <Button.Background>
@@ -230,14 +268,14 @@
                 </ItemsRepeater>
 
                 <Border Style="{StaticResource CardStyle}">
-                    <StackPanel Spacing="10">
+                    <StackPanel Spacing="12">
                         <TextBlock
                             x:Uid="Lighting_AllZones"
-                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Style="{StaticResource CardTitleStyle}"
                             Visibility="{x:Bind ViewModel.HasZones, Mode=OneWay}" />
                         <TextBlock
                             x:Uid="Lighting_Color"
-                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Style="{StaticResource CardTitleStyle}"
                             Visibility="{x:Bind ViewModel.IsSingleColor, Mode=OneWay}" />
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <ItemsRepeater ItemTemplate="{StaticResource SwatchTemplate}" ItemsSource="{x:Bind vm:LightingViewModel.Swatches}" Tag="all">
@@ -269,7 +307,7 @@
                 </Border>
             </StackPanel>
 
-            <!-- Effects -->
+            <!-- Effect Panel -->
             <StackPanel Spacing="16" Visibility="{x:Bind ViewModel.IsEffect, Mode=OneWay}">
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel Spacing="16">
@@ -294,7 +332,8 @@
                                 Grid.Column="1"
                                 VerticalAlignment="Center"
                                 Style="{StaticResource CaptionMutedStyle}"
-                                Text="{x:Bind ViewModel.EffectDescription, Mode=OneWay}" />
+                                Text="{x:Bind ViewModel.EffectDescription, Mode=OneWay}"
+                                TextWrapping="Wrap" />
                         </Grid>
 
                         <Grid ColumnSpacing="24">
@@ -315,7 +354,7 @@
                                 Grid.Column="1"
                                 Spacing="6"
                                 Visibility="{x:Bind ViewModel.EffectUsesDirection, Mode=OneWay}">
-                                <TextBlock x:Uid="Lighting_Direction" />
+                                <TextBlock x:Uid="Lighting_Direction" Style="{StaticResource CaptionMutedStyle}" />
                                 <toolkit:Segmented
                                     HorizontalAlignment="Stretch"
                                     ItemsSource="{x:Bind ViewModel.Directions, Mode=OneWay}"
@@ -326,12 +365,12 @@
                 </Border>
 
                 <Border Style="{StaticResource CardStyle}" Visibility="{x:Bind ViewModel.EffectUsesColor, Mode=OneWay}">
-                    <StackPanel Spacing="10">
+                    <StackPanel Spacing="12">
                         <Grid>
                             <TextBlock
                                 x:Uid="Lighting_EffectColor"
                                 VerticalAlignment="Center"
-                                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                Style="{StaticResource CardTitleStyle}" />
                             <CheckBox
                                 x:Uid="Lighting_RandomColor"
                                 MinWidth="0"

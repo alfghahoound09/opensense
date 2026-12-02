@@ -1666,6 +1666,14 @@ Une mauvaise valeur peut empêcher l'ordinateur de démarrer ou le couper de son
     <value>Redémarrer maintenant</value>
     <comment>Button: restart OpenSense now.</comment>
   </data>
+  <data name="Settings_Accent.Header" xml:space="preserve">
+    <value>Couleur d'accentuation</value>
+    <comment>Setting: accent colour preset.</comment>
+  </data>
+  <data name="Settings_Accent.Description" xml:space="preserve">
+    <value>Couleur de mise en évidence des contrôles actifs, jauges et graphiques.</value>
+    <comment>Description of the accent colour setting.</comment>
+  </data>
   <data name="Settings_Theme.Header" xml:space="preserve">
     <value>Thème</value>
     <comment>Setting: light or dark colours.</comment>

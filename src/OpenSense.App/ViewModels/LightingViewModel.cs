@@ -27,6 +27,10 @@ public sealed partial class ZoneViewModel(int index) : ObservableObject
     [ObservableProperty]
     public partial Color ShownColor { get; set; } = Color.FromArgb(255, 0xFF, 0x3B, 0x30);
 
+    /// <summary>Selected from the interactive keyboard preview.</summary>
+    [ObservableProperty]
+    public partial bool Selected { get; set; }
+
     /// <summary>The zone can be switched off on its own (the keyboard's can; a light with one colour can't).</summary>
     public bool Switchable { get; init; } = true;
 
@@ -115,10 +119,31 @@ public sealed partial class LightingViewModel : ObservableObject
     public partial bool HasSeveralDevices { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Device), nameof(HasKeys), nameof(IsKeyboard), nameof(IsLightBar), nameof(IsLogo), nameof(LayoutChoice))]
+    [NotifyPropertyChangedFor(nameof(Device), nameof(DeviceDisplayName), nameof(HasKeys), nameof(IsKeyboard), nameof(IsLightBar), nameof(IsLogo), nameof(LayoutChoice))]
     public partial int DeviceIndex { get; set; }
 
     public LightingDeviceInfo? Device => DeviceIndex >= 0 && DeviceIndex < Devices.Count ? Devices[DeviceIndex].Info : null;
+
+    public string DeviceDisplayName => DeviceIndex >= 0 && DeviceIndex < Devices.Count ? Devices[DeviceIndex].Name : Strings.Get("Light_Keyboard");
+
+    /// <summary>Currently highlighted zone on the interactive keyboard preview (-1 for none).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ActiveSummary))]
+    public partial int SelectedZoneIndex { get; set; } = -1;
+
+    partial void OnSelectedZoneIndexChanged(int value)
+    {
+        for (var i = 0; i < Zones.Count; i++)
+            Zones[i].Selected = i == value;
+        PreviewRevision++;
+    }
+
+    /// <summary>Short pill badge text describing the active zone or lighting mode.</summary>
+    public string ActiveSummary =>
+        IsEffect && SelectedEffect is { } effect ? effect.Name
+        : IsPerKey ? Strings.Get("Lighting_PerKey/Content")
+        : HasZones && SelectedZoneIndex >= 0 && SelectedZoneIndex < Zones.Count ? Zones[SelectedZoneIndex].Name
+        : Strings.Get("Lighting_Static/Content");
 
     /// <summary>A light per key (a per-key keyboard, the MagForce keys): its preview is the per-key editor.</summary>
     public bool HasKeys => Device is { Keys.Count: > 0 };
@@ -134,7 +159,7 @@ public sealed partial class LightingViewModel : ObservableObject
 
     /// <summary>0 = static colours, 1 = effect, 2 = a colour per key.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsStatic), nameof(IsEffect), nameof(IsPerKey))]
+    [NotifyPropertyChangedFor(nameof(IsStatic), nameof(IsEffect), nameof(IsPerKey), nameof(ActiveSummary))]
     public partial int ModeIndex { get; set; }
 
     public bool IsStatic => ModeIndex == 0 && Device is { Zones: > 0 };
@@ -168,7 +193,7 @@ public sealed partial class LightingViewModel : ObservableObject
     public partial IReadOnlyList<EffectOption> Effects { get; set; } = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Effect), nameof(EffectDescription), nameof(EffectUsesColor), nameof(EffectUsesDirection),
+    [NotifyPropertyChangedFor(nameof(Effect), nameof(EffectDescription), nameof(ActiveSummary), nameof(EffectUsesColor), nameof(EffectUsesDirection),
         nameof(EffectUsesSpeed), nameof(SpeedMinimum), nameof(SpeedMaximum), nameof(EffectTakesRandomColor), nameof(EffectColorChosen))]
     public partial int EffectIndex { get; set; }
 
@@ -449,15 +474,19 @@ public sealed partial class LightingViewModel : ObservableObject
                 var zone = new ZoneViewModel(i) { On = setting.On || !device.ZoneSwitches, Color = color, ShownColor = color, Switchable = device.ZoneSwitches };
                 zone.PropertyChanged += (_, e) =>
                 {
-                    if (e.PropertyName != nameof(ZoneViewModel.ShownColor))
+                    if (e.PropertyName is not (nameof(ZoneViewModel.ShownColor) or nameof(ZoneViewModel.Selected)))
                         Changed();
                 };
                 Zones.Add(zone);
             }
         }
+        if (SelectedZoneIndex >= Zones.Count)
+            SelectedZoneIndex = -1;
+        for (var i = 0; i < Zones.Count; i++)
+            Zones[i].Selected = i == SelectedZoneIndex;
         AllZonesColor = Zones.FirstOrDefault()?.Color ?? AllZonesColor;
         // A rebuilt session can replace a backend without changing DeviceIndex.
-        foreach (var name in new[] { nameof(Device), nameof(HasKeys), nameof(IsKeyboard), nameof(IsLightBar), nameof(IsLogo),
+        foreach (var name in new[] { nameof(Device), nameof(DeviceDisplayName), nameof(ActiveSummary), nameof(HasKeys), nameof(IsKeyboard), nameof(IsLightBar), nameof(IsLogo),
             nameof(IsStatic), nameof(IsSingleColor), nameof(LayoutChoice) })
             OnPropertyChanged(name);
         PreviewRevision++;
