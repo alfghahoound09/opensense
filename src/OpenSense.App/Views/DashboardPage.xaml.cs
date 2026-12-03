@@ -1,25 +1,28 @@
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
-using OpenSense.App.Helpers;
 using OpenSense.App.Localization;
+using OpenSense.App.Services;
 using OpenSense.App.ViewModels;
-using Windows.UI;
 
 namespace OpenSense.App.Views;
 
 public sealed partial class DashboardPage : Page
 {
-    private static readonly Color UnknownTemperature = Color.FromArgb(0x66, 0x80, 0x80, 0x80);
-
     public DashboardPage()
     {
         var services = App.Current.Services;
         Monitor = services.GetRequiredService<MonitorViewModel>();
         Fans = services.GetRequiredService<FanControlViewModel>();
         System = services.GetRequiredService<SystemViewModel>();
+        Updates = services.GetRequiredService<UpdateNotificationService>();
         InitializeComponent();
+        Loaded += (_, _) => SyncCoolingModeSelection();
+    }
+
+    private void SyncCoolingModeSelection()
+    {
+        if (CoolingModeSegmented.SelectedIndex != Fans.ModeIndex)
+            CoolingModeSegmented.SelectedIndex = Fans.ModeIndex;
     }
 
     public MonitorViewModel Monitor { get; }
@@ -28,15 +31,11 @@ public sealed partial class DashboardPage : Page
 
     public SystemViewModel System { get; }
 
+    public UpdateNotificationService Updates { get; }
+
     public static int FanRpm(int? rpm) => rpm ?? 0;
 
     public static double FanBoost(int? boost) => boost ?? double.NaN;
-
-    public static SolidColorBrush TemperatureBrush(double celsius) =>
-        new(double.IsNaN(celsius) ? UnknownTemperature : TemperatureScale.StatusColorFor(celsius));
-
-    public static SolidColorBrush PowerBrush(bool onAc) =>
-        new(onAc ? Color.FromArgb(255, 0x22, 0xC5, 0x5E) : Color.FromArgb(255, 0xF5, 0x9E, 0x0B));
 
     public static string LoadDetail(string load, string name) => Strings.Format("Dashboard_LoadDetail", load, name);
 

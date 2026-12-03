@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>Mientras estén desactivados, el portátil se mantiene en su modo predeterminado.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>Actualizaciones</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>Buscar ahora</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>Buscar actualizaciones automáticamente</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>Una vez al día, en las versiones del proyecto en GitHub. Antes de instalarlas, las descargas se comprueban con la suma de comprobación SHA-256 que publica GitHub.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>Solución de problemas</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>Novedades</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>Omitir esta versión</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>Actualización disponible</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>Mantener {0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>¿Quieres actualizar de {0} a {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0} está disponible</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>Pulsa «Actualizar ahora» para sustituir esta copia portátil y volver a abrirla.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Buscando actualizaciones…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>Actualizado. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>Versión {0} omitida. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>La versión {0} está disponible. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>Última comprobación: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>Aún no se ha comprobado.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>Abre OpenSense para actualizar.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>No se pudo buscar actualizaciones: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>Se canceló la actualización.</value>
@@ -2075,5 +2043,20 @@ Detalles: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>Intentar de nuevo</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>Actualizaciones</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Buscar ahora</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>No se pudo buscar actualizaciones: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Actualizado.</value>
   </data>
 </root>

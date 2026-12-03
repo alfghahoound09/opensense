@@ -27,26 +27,16 @@ public static class Units
     public static string RpmSuffix { get; } = " " + Strings.Get("Unit_Rpm");
 }
 
-/// <summary>Maps a temperature to the shared cool → warm → hot → critical colour scale.</summary>
+/// <summary>Maps a temperature to the shared 35 °C green → 55 °C yellow → 75 °C amber → 92 °C red colour scale.</summary>
 public static class TemperatureScale
 {
     private static readonly (double Celsius, Color Color)[] Stops =
     [
-        (35, Color.FromArgb(255, 0x3D, 0xB8, 0xF5)),
-        (55, Color.FromArgb(255, 0x3D, 0xD6, 0x8C)),
-        (75, Color.FromArgb(255, 0xFF, 0xB2, 0x24)),
-        (92, Color.FromArgb(255, 0xFF, 0x4D, 0x4D)),
+        (35, Color.FromArgb(255, 0x4A, 0xDE, 0x80)), // green (<= 35 °C)
+        (55, Color.FromArgb(255, 0xFA, 0xCC, 0x15)), // yellow (55 °C)
+        (75, Color.FromArgb(255, 0xFF, 0xB2, 0x24)), // amber (75 °C)
+        (92, Color.FromArgb(255, 0xFF, 0x4D, 0x4D)), // red (>= 92 °C)
     ];
-
-    /// <summary>
-    /// Semantic thermal status dot colours: Cool (&lt; 65 °C) green, Warm (65–82 °C) amber, Hot (&gt; 82 °C) red.
-    /// </summary>
-    public static Color StatusColorFor(double celsius) => celsius switch
-    {
-        < 65 => Color.FromArgb(255, 0x22, 0xC5, 0x5E),
-        <= 82 => Color.FromArgb(255, 0xF5, 0x9E, 0x0B),
-        _ => Color.FromArgb(255, 0xEF, 0x44, 0x44),
-    };
 
     public static Color ColorFor(double celsius)
     {

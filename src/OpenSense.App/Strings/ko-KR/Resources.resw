@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>이 모드를 끄면 노트북이 기본 모드로 유지됩니다.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>업데이트</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>지금 확인</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>자동으로 업데이트 확인</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>하루에 한 번 프로젝트의 GitHub 릴리스를 확인합니다. 다운로드한 파일은 설치하기 전에 GitHub에서 게시한 SHA-256 체크섬과 대조합니다.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>문제 해결</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>새로운 기능</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>이 버전 건너뛰기</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>업데이트 사용 가능</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>{0} 유지</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>{0}에서 {1}(으)로 업데이트하시겠습니까?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0}을(를) 사용할 수 있습니다</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>'지금 업데이트'를 누르면 이 포터블 버전을 교체한 후 다시 엽니다.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>업데이트를 확인하는 중…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>최신 상태입니다. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>버전 {0}을(를) 건너뛰었습니다. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>버전 {0}을(를) 사용할 수 있습니다. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>마지막 확인: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>아직 확인하지 않았습니다.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>업데이트하려면 OpenSense를 여세요.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>업데이트를 확인할 수 없습니다: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>업데이트가 취소되었습니다.</value>
@@ -2075,5 +2043,20 @@ GPU: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>다시 시도</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>지금 확인</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>업데이트를 확인하는 중…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>업데이트를 확인할 수 없습니다: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>최신 상태입니다.</value>
   </data>
 </root>

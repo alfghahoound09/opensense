@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>Док су искључени, лаптоп остаје у подразумеваном режиму.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>Исправке</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>Провери сада</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>Аутоматски проверавај исправке</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>Једном дневно, у издањима пројекта на GitHub-у. Пре инсталирања, преузимања се упоређују са SHA-256 контролним збиром који GitHub објављује.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>Решавање проблема</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>Шта је ново</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>Прескочи ову верзију</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>Доступно је ажурирање</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>Остани на {0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>Желите ли да ажурирате са {0} на {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>Доступан је OpenSense {0}</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>Кликните на „Ажурирај сада“ да бисте заменили ову преносиву копију и поново је отворили.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Провера исправки…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>Ажурно. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>Верзија {0} је прескочена. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>Доступна је верзија {0}. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>Последња провера: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>Још није проверено.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>Отворите OpenSense да бисте ажурирали.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>Није могуће проверити исправке: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>Ажурирање је отказано.</value>
@@ -2075,5 +2043,20 @@ GPU: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>Покушајте поново</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>Исправке</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Провери сада</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Провера исправки…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Није могуће проверити исправке: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Ажурно.</value>
   </data>
 </root>

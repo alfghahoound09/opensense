@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>Keď sú vypnuté, notebook zostane v predvolenom režime.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>Aktualizácie</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>Skontrolovať</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>Automaticky vyhľadávať aktualizácie</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>Raz denne vo vydaniach projektu na GitHube. Stiahnuté súbory sa pred inštaláciou overia pomocou kontrolného súčtu SHA-256, ktorý GitHub zverejňuje.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>Riešenie problémov</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>Čo je nové</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>Preskočiť túto verziu</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>Je dostupná aktualizácia</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>Zostať na {0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>Chcete aktualizovať z {0} na {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>K dispozícii je OpenSense {0}</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>Kliknutím na „Aktualizovať teraz“ nahradíte túto prenosnú verziu a znova ju otvoríte.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Vyhľadávajú sa aktualizácie…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>Aktuálne. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>Verzia {0} bola preskočená. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>K dispozícii je verzia {0}. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>Naposledy skontrolované {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>Zatiaľ neskontrolované.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>Na aktualizáciu otvorte OpenSense.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>Aktualizácie sa nepodarilo vyhľadať: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>Aktualizácia bola zrušená.</value>
@@ -2075,5 +2043,20 @@ Podrobnosti: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>Skúsiť znova</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>Aktualizácie</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Skontrolovať</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Vyhľadávajú sa aktualizácie…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Aktualizácie sa nepodarilo vyhľadať: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Aktuálne.</value>
   </data>
 </root>

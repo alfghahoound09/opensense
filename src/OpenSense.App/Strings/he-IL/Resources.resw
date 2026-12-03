@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>כשהם כבויים, המחשב הנייד נשאר במצב ברירת המחדל שלו.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>עדכונים</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>בדוק עכשיו</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>בדוק אם יש עדכונים באופן אוטומטי</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>פעם ביום, מתוך הגרסאות של הפרויקט ב-GitHub. ההורדות נבדקות מול סכום הביקורת SHA-256 ש-GitHub מפרסם לפני שהן מותקנות.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>פתרון בעיות</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>מה חדש</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>דלג על גרסה זו</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>קיים עדכון זמין</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>הישאר ב-{0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>האם ברצונך לעדכן מ-{0} אל {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0} זמין</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>לחץ על "עדכן עכשיו" כדי להחליף את העותק הנייד הזה ולפתוח אותו מחדש.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>בודק אם יש עדכונים…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>מעודכן. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>המערכת דילגה על גרסה {0}. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>גרסה {0} זמינה. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>נבדק לאחרונה: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>עדיין לא נבדק.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>פתח את OpenSense כדי לעדכן.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>לא ניתן היה לבדוק אם יש עדכונים: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>העדכון בוטל.</value>
@@ -2075,5 +2043,20 @@ GPU: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>לנסות שוב</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>עדכונים</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>בדוק עכשיו</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>בודק אם יש עדכונים…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>לא ניתן היה לבדוק אם יש עדכונים: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>מעודכן.</value>
   </data>
 </root>

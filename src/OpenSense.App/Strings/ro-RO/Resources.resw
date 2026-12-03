@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>Cât timp acestea sunt dezactivate, laptopul rămâne în modul implicit.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>Actualizări</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>Verificați acum</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>Căutare automată a actualizărilor</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>O dată pe zi, din versiunile proiectului de pe GitHub. Înainte de instalare, descărcările sunt verificate cu suma de control SHA-256 publicată de GitHub.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>Depanare</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>Noutăți</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>Omiteți această versiune</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>Actualizare disponibilă</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>Rămâi la {0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>Doriți să actualizați de la {0} la {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0} este disponibil</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>Faceți clic pe „Actualizați acum” pentru a înlocui această copie portabilă și a o redeschide.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>Se caută actualizări…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>Actualizat. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>Versiunea {0} a fost omisă. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>Versiunea {0} este disponibilă. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>Ultima verificare: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>Nu s-a verificat încă.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>Deschideți OpenSense pentru a actualiza.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>Nu s-au putut căuta actualizări: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>Actualizarea a fost anulată.</value>
@@ -2075,5 +2043,20 @@ Detalii: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>Încercați din nou</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>Actualizări</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Verificați acum</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Se caută actualizări…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Nu s-au putut căuta actualizări: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Actualizat.</value>
   </data>
 </root>

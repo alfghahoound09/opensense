@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>इनके बंद रहने पर लैपटॉप अपने डिफ़ॉल्ट मोड में रहता है।</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>अपडेट</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>अभी जाँचें</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>अपडेट के लिए स्वचालित रूप से जाँचें</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>दिन में एक बार, प्रोजेक्ट की GitHub रिलीज़ से। इंस्टॉल करने से पहले डाउनलोड का मिलान GitHub द्वारा प्रकाशित SHA-256 चेकसम से किया जाता है।</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>समस्या निवारण</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>नया क्या है</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>यह संस्करण छोड़ें</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>अपडेट उपलब्ध है</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>{0} पर बने रहें</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>क्या आप {0} से {1} पर अपडेट करना चाहते हैं?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0} उपलब्ध है</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>इस पोर्टेबल प्रति को बदलने और फिर से खोलने के लिए "अभी अपडेट करें" पर क्लिक करें।</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>अपडेट की जाँच हो रही है…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>अद्यतित है। {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>संस्करण {0} छोड़ा गया। {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>संस्करण {0} उपलब्ध है। {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>अंतिम बार जाँचा गया: {0}।</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>अभी तक नहीं जाँचा गया।</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>अपडेट करने के लिए OpenSense खोलें।</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>अपडेट की जाँच नहीं की जा सकी: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>अपडेट रद्द कर दिया गया।</value>
@@ -2075,5 +2043,20 @@ GPU: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>फिर से कोशिश करें</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>अपडेट</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>अभी जाँचें</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>अपडेट की जाँच हो रही है…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>अपडेट की जाँच नहीं की जा सकी: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>अद्यतित है।</value>
   </data>
 </root>

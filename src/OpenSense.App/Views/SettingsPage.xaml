@@ -157,11 +157,11 @@
                         HeaderIcon="{ui:FontIcon Glyph=&#xE7F8;}"
                         Style="{StaticResource GroupedSettingsExpanderStyle}">
                         <Border
-                            Padding="8,3"
-                            Background="#1E22C55E"
-                            BorderBrush="#3822C55E"
+                            Padding="8,4"
+                            Background="{ThemeResource ObsidianElevatedBrush}"
+                            BorderBrush="{ThemeResource ObsidianBorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="10">
+                            CornerRadius="6">
                             <Ellipse Width="7" Height="7" Fill="{StaticResource ThermalCoolBrush}" />
                         </Border>
                         <toolkit:SettingsExpander.Items>
@@ -247,61 +247,27 @@
                         Description="{x:Bind Updates.Status, Mode=OneWay}"
                         Header="{x:Bind Updates.CurrentVersionText}"
                         HeaderIcon="{ui:FontIcon Glyph=&#xE895;}"
-                        Style="{StaticResource GroupedSettingsCardStyle}"
-                        Visibility="{x:Bind Updates.NoUpdate, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <ProgressRing
-                                Width="20"
-                                Height="20"
-                                IsActive="{x:Bind Updates.IsChecking, Mode=OneWay}" />
-                            <Button x:Uid="Settings_CheckNow" Command="{x:Bind Updates.CheckNowCommand}" />
-                        </StackPanel>
-                    </toolkit:SettingsCard>
-                    <toolkit:SettingsExpander
-                        Description="{x:Bind Updates.Status, Mode=OneWay}"
-                        Header="{x:Bind Updates.CurrentVersionText}"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE895;}"
-                        IsExpanded="{x:Bind Updates.DetailsOpen, Mode=TwoWay}"
-                        Style="{StaticResource GroupedSettingsExpanderStyle}"
-                        Visibility="{x:Bind Updates.HasUpdate, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <ProgressRing
-                                Width="20"
-                                Height="20"
-                                IsActive="{x:Bind Updates.IsChecking, Mode=OneWay}" />
-                            <Button x:Uid="Settings_CheckNow" Command="{x:Bind Updates.CheckNowCommand}" />
-                        </StackPanel>
-                        <toolkit:SettingsExpander.Items>
-                            <toolkit:SettingsCard
-                                Description="{x:Bind Updates.BannerMessage, Mode=OneWay}"
-                                Header="{x:Bind Updates.BannerTitle, Mode=OneWay}"
-                                Style="{StaticResource GroupedSettingsCardStyle}">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <HyperlinkButton x:Uid="Update_WhatsNew" Command="{x:Bind Updates.OpenReleasePageCommand}" />
-                                    <HyperlinkButton x:Uid="Update_Skip" Command="{x:Bind Updates.SkipCommand}" />
-                                    <Button
-                                        x:Uid="Update_Install"
-                                        Command="{x:Bind Updates.InstallCommand}"
-                                        Style="{StaticResource AccentButtonStyle}" />
-                                </StackPanel>
-                            </toolkit:SettingsCard>
-                            <toolkit:SettingsCard
-                                ContentAlignment="Vertical"
-                                HorizontalContentAlignment="Stretch"
-                                Style="{StaticResource GroupedSettingsCardStyle}"
-                                Visibility="{x:Bind Updates.IsDownloading, Mode=OneWay}">
-                                <ProgressBar Maximum="1" Value="{x:Bind Updates.DownloadProgress, Mode=OneWay}" />
-                            </toolkit:SettingsCard>
-                        </toolkit:SettingsExpander.Items>
-                    </toolkit:SettingsExpander>
-                    <Border Style="{StaticResource HairlineDividerStyle}" />
-
-                    <toolkit:SettingsCard
-                        x:Uid="Settings_AutoUpdate"
-                        HeaderIcon="{ui:FontIcon Glyph=&#xE823;}"
                         Style="{StaticResource GroupedSettingsCardStyle}">
-                        <ToggleSwitch IsOn="{x:Bind Updates.CheckAutomatically, Mode=TwoWay}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ProgressRing
+                                Width="18"
+                                Height="18"
+                                IsActive="{x:Bind Updates.IsChecking, Mode=OneWay}"
+                                Visibility="{x:Bind Updates.IsChecking, Mode=OneWay}" />
+                            <Button
+                                x:Uid="Update_Install"
+                                Command="{x:Bind Updates.PromptUpdateCommand}"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Visibility="{x:Bind Updates.HasUpdate, Mode=OneWay}" />
+                            <Button x:Uid="Settings_CheckNow" Command="{x:Bind Updates.CheckNowCommand}" />
+                        </StackPanel>
                     </toolkit:SettingsCard>
+                    <ProgressBar
+                        Height="3"
+                        Margin="20,0,20,14"
+                        Maximum="1"
+                        Visibility="{x:Bind Updates.IsDownloading, Mode=OneWay}"
+                        Value="{x:Bind Updates.DownloadProgress, Mode=OneWay}" />
                 </StackPanel>
             </Border>
 

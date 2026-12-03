@@ -20,8 +20,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Border
-                        Width="44"
-                        Height="44"
+                        Width="40"
+                        Height="40"
                         Padding="4"
                         VerticalAlignment="Center"
                         Style="{StaticResource InsetContainerStyle}">
@@ -102,11 +102,6 @@
                                 Style="{StaticResource CaptionMutedStyle}"
                                 Text="·" />
                         </StackPanel>
-                        <Ellipse
-                            Width="7"
-                            Height="7"
-                            VerticalAlignment="Center"
-                            Fill="{x:Bind local:DashboardPage.PowerBrush(Monitor.OnAcPower), Mode=OneWay}" />
                         <TextBlock
                             VerticalAlignment="Center"
                             FontSize="12"
@@ -116,6 +111,83 @@
                     </StackPanel>
                 </Border>
             </Grid>
+
+            <!-- Backend Update Notification (shown only on Dashboard when a newer CI/CD release is available) -->
+            <Button
+                Padding="0"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Background="Transparent"
+                BorderThickness="0"
+                Command="{x:Bind Updates.PromptUpdateCommand}"
+                CornerRadius="10"
+                Visibility="{x:Bind Updates.HasUpdate, Mode=OneWay}">
+                <Border
+                    Padding="18,14"
+                    Background="{ThemeResource ObsidianCardBrush}"
+                    BorderBrush="{StaticResource AppAccentGlowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border
+                                Width="34"
+                                Height="34"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource AppAccentSoftBrush}"
+                                CornerRadius="9">
+                                <FontIcon
+                                    FontSize="15"
+                                    Foreground="{StaticResource AppAccentBrush}"
+                                    Glyph="&#xE895;" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Ellipse
+                                        Width="7"
+                                        Height="7"
+                                        VerticalAlignment="Center"
+                                        Fill="{StaticResource AppAccentBrush}" />
+                                    <TextBlock
+                                        FontSize="13.5"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource ObsidianTextPrimaryBrush}"
+                                        Text="{x:Bind Updates.NotificationTitle, Mode=OneWay}"
+                                        Typography.NumeralAlignment="Tabular" />
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource CaptionMutedStyle}"
+                                    Text="{x:Bind Updates.NotificationSubtitle, Mode=OneWay}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <ProgressRing
+                                    Width="18"
+                                    Height="18"
+                                    IsActive="{x:Bind Updates.IsDownloading, Mode=OneWay}"
+                                    Visibility="{x:Bind Updates.IsDownloading, Mode=OneWay}" />
+                                <FontIcon
+                                    FontSize="12"
+                                    Foreground="{ThemeResource ObsidianTextSecondaryBrush}"
+                                    Glyph="&#xE76C;" />
+                            </StackPanel>
+                        </Grid>
+                        <ProgressBar
+                            Maximum="1"
+                            Visibility="{x:Bind Updates.IsDownloading, Mode=OneWay}"
+                            Value="{x:Bind Updates.DownloadProgress, Mode=OneWay}" />
+                    </StackPanel>
+                </Border>
+            </Button>
 
             <InfoBar
                 x:Uid="Dashboard_Failsafe"
@@ -139,7 +211,6 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Border Style="{StaticResource AccentTagStyle}">
                                 <TextBlock
@@ -154,17 +225,6 @@
                                 VerticalAlignment="Center"
                                 Style="{StaticResource CaptionMutedStyle}"
                                 TextTrimming="CharacterEllipsis" />
-                            <Border
-                                Grid.Column="2"
-                                Width="9"
-                                Height="9"
-                                VerticalAlignment="Center"
-                                Background="{x:Bind local:DashboardPage.TemperatureBrush(Monitor.CpuTemperatureValue), Mode=OneWay}"
-                                CornerRadius="5">
-                                <Border.BackgroundTransition>
-                                    <BrushTransition Duration="0:0:0.4" />
-                                </Border.BackgroundTransition>
-                            </Border>
                         </Grid>
                         <TextBlock
                             Grid.Row="1"
@@ -186,7 +246,8 @@
                             <controls:HistoryChart
                                 Revision="{x:Bind Monitor.Revision, Mode=OneWay}"
                                 Secondary="{x:Bind Monitor.CpuLoadHistory}"
-                                Series="{x:Bind Monitor.CpuHistory}" />
+                                Series="{x:Bind Monitor.CpuHistory}"
+                                UseFahrenheit="{x:Bind Monitor.UseFahrenheit, Mode=OneWay}" />
                         </Border>
                     </Grid>
                 </Border>
@@ -204,7 +265,6 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Border Style="{StaticResource AccentTagStyle}">
                                 <TextBlock
@@ -219,17 +279,6 @@
                                 VerticalAlignment="Center"
                                 Style="{StaticResource CaptionMutedStyle}"
                                 TextTrimming="CharacterEllipsis" />
-                            <Border
-                                Grid.Column="2"
-                                Width="9"
-                                Height="9"
-                                VerticalAlignment="Center"
-                                Background="{x:Bind local:DashboardPage.TemperatureBrush(Monitor.GpuTemperatureValue), Mode=OneWay}"
-                                CornerRadius="5">
-                                <Border.BackgroundTransition>
-                                    <BrushTransition Duration="0:0:0.4" />
-                                </Border.BackgroundTransition>
-                            </Border>
                         </Grid>
                         <TextBlock
                             Grid.Row="1"
@@ -251,7 +300,8 @@
                             <controls:HistoryChart
                                 Revision="{x:Bind Monitor.Revision, Mode=OneWay}"
                                 Secondary="{x:Bind Monitor.GpuLoadHistory}"
-                                Series="{x:Bind Monitor.GpuHistory}" />
+                                Series="{x:Bind Monitor.GpuHistory}"
+                                UseFahrenheit="{x:Bind Monitor.UseFahrenheit, Mode=OneWay}" />
                         </Border>
                     </Grid>
                 </Border>
@@ -276,10 +326,14 @@
                     <StackPanel Spacing="12">
                         <TextBlock x:Uid="Dashboard_Cooling" Style="{StaticResource CardTitleStyle}" />
                         <toolkit:Segmented
+                            x:Name="CoolingModeSegmented"
                             HorizontalAlignment="Stretch"
                             IsEnabled="{x:Bind Fans.HasFans, Mode=OneWay}"
-                            ItemsSource="{x:Bind vm:FanControlViewModel.ModeNames}"
-                            SelectedIndex="{x:Bind Fans.ModeIndex, Mode=TwoWay}" />
+                            SelectedIndex="{x:Bind Fans.ModeIndex, Mode=TwoWay}">
+                            <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.AutoModeName}" />
+                            <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.MaxModeName}" />
+                            <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.CustomModeName}" />
+                        </toolkit:Segmented>
                         <TextBlock
                             Style="{StaticResource CaptionMutedStyle}"
                             Text="{x:Bind Fans.ModeDescription, Mode=OneWay}"

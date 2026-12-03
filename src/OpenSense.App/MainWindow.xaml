@@ -77,7 +77,7 @@
                     Background="{ThemeResource ObsidianCardSolidBrush}"
                     BorderBrush="{ThemeResource ObsidianBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="12"
+                    CornerRadius="10"
                     Visibility="{x:Bind Nav.IsPaneOpen, Mode=OneWay}">
                     <StackPanel Spacing="4">
                         <TextBlock
@@ -114,30 +114,6 @@
                     MaxWidth="{StaticResource PageMaxWidth}"
                     Margin="32,12,32,0"
                     HorizontalAlignment="Stretch">
-                    <!-- Update available (closing it means "later") -->
-                    <InfoBar
-                        Title="{x:Bind Updates.BannerTitle, Mode=OneWay}"
-                        Margin="0,0,0,8"
-                        IsOpen="{x:Bind Updates.BannerOpen, Mode=TwoWay}"
-                        Message="{x:Bind Updates.BannerMessage, Mode=OneWay}"
-                        Severity="Informational">
-                        <InfoBar.ActionButton>
-                            <Button
-                                x:Uid="Update_Install"
-                                Command="{x:Bind Updates.InstallCommand}"
-                                Style="{StaticResource AccentButtonStyle}" />
-                        </InfoBar.ActionButton>
-                        <StackPanel Margin="0,0,0,12" Spacing="4">
-                            <ProgressBar
-                                Maximum="1"
-                                Visibility="{x:Bind Updates.IsDownloading, Mode=OneWay}"
-                                Value="{x:Bind Updates.DownloadProgress, Mode=OneWay}" />
-                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                <HyperlinkButton x:Uid="Update_WhatsNew" Command="{x:Bind Updates.OpenReleasePageCommand}" />
-                                <HyperlinkButton x:Uid="Update_Skip" Command="{x:Bind Updates.SkipCommand}" />
-                            </StackPanel>
-                        </StackPanel>
-                    </InfoBar>
                     <!-- A page that could not be opened (its text and button are set when that happens) -->
                     <InfoBar
                         x:Name="NavigationFailedBar"
@@ -189,8 +165,10 @@
                 Width="80"
                 Height="80"
                 HorizontalAlignment="Center"
-                Background="{StaticResource AppAccentSoftBrush}"
-                CornerRadius="20">
+                Background="{ThemeResource ObsidianCardSolidBrush}"
+                BorderBrush="{ThemeResource ObsidianBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10">
                 <Image Width="52" Height="52" Source="ms-appx:///Assets/OpenSense.png" />
             </Border>
             <TextBlock

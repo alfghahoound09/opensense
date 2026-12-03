@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>ขณะที่ปิดโหมดเหล่านี้ แล็ปท็อปจะอยู่ในโหมดเริ่มต้น</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>การอัปเดต</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>ตรวจสอบตอนนี้</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>ตรวจหาการอัปเดตโดยอัตโนมัติ</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>วันละครั้ง จากรุ่นเผยแพร่ของโครงการบน GitHub ไฟล์ที่ดาวน์โหลดจะได้รับการตรวจสอบกับค่าตรวจสอบ SHA-256 ที่ GitHub เผยแพร่ก่อนการติดตั้ง</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>การแก้ไขปัญหา</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>มีอะไรใหม่</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>ข้ามเวอร์ชันนี้</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>มีอัปเดตพร้อมใช้งาน</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>ใช้เวอร์ชัน {0} ต่อไป</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>ต้องการอัปเดตจาก {0} เป็น {1} หรือไม่?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>OpenSense {0} พร้อมใช้งานแล้ว</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>คลิก "อัปเดตตอนนี้" เพื่อแทนที่สำเนาแบบพกพานี้และเปิดอีกครั้ง</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>กำลังตรวจหาการอัปเดต…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>เป็นเวอร์ชันล่าสุดแล้ว {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>ข้ามเวอร์ชัน {0} แล้ว {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>เวอร์ชัน {0} พร้อมใช้งาน {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>ตรวจสอบล่าสุดเมื่อ {0}</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>ยังไม่ได้ตรวจสอบ</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>เปิด OpenSense เพื่ออัปเดต</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>ไม่สามารถตรวจหาการอัปเดตได้: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>ยกเลิกการอัปเดตแล้ว</value>
@@ -2075,5 +2043,20 @@ GPU: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>ลองอีกครั้ง</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>การอัปเดต</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>ตรวจสอบตอนนี้</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>กำลังตรวจหาการอัปเดต…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>ไม่สามารถตรวจหาการอัปเดตได้: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>เป็นเวอร์ชันล่าสุดแล้ว</value>
   </data>
 </root>

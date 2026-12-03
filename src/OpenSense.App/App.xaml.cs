@@ -91,7 +91,7 @@ public partial class App : Application
         Services.GetRequiredService<TrayService>().Initialize();
         Services.GetRequiredService<ToastService>().Initialize();
         Services.GetRequiredService<DisplayRefreshService>().Start();
-        Services.GetRequiredService<UpdateViewModel>().Start();
+        Services.GetRequiredService<UpdateNotificationService>().Start();
         await autostartRefresh;
         await Services.GetRequiredService<ShellViewModel>().InitializeAsync();
     }
@@ -140,7 +140,7 @@ public partial class App : Application
         builder.Services.AddSingleton<GpuClocksViewModel>();
         builder.Services.AddSingleton<BiosSettingsViewModel>();
         builder.Services.AddSingleton<SettingsViewModel>();
-        builder.Services.AddSingleton<UpdateViewModel>();
+        builder.Services.AddSingleton<UpdateNotificationService>();
 
         builder.Services.AddSingleton<MainWindow>();
         return builder.Build();
@@ -306,6 +306,7 @@ public partial class App : Application
         if (_host is { } host)
         {
             // Each part closes whatever the one before did: a hosted engine must still hand the fans back.
+            Close(Services.GetRequiredService<UpdateNotificationService>);
             Close(Services.GetRequiredService<DisplayRefreshService>);
             Close(Services.GetRequiredService<NitroSenseKey>);
             Close(Services.GetRequiredService<OpenShortcut>);

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using OpenSense.App.Localization;
+using OpenSense.App.Services;
 using OpenSense.App.ViewModels;
 using Windows.System;
 using Windows.Win32;
@@ -14,7 +15,7 @@ public sealed partial class SettingsPage : Page
     public SettingsPage()
     {
         ViewModel = App.Current.Services.GetRequiredService<SettingsViewModel>();
-        Updates = App.Current.Services.GetRequiredService<UpdateViewModel>();
+        Updates = App.Current.Services.GetRequiredService<UpdateNotificationService>();
         InitializeComponent();
         // Recording takes keys at the page, before any control reacts to them (Tab, Space, arrows).
         PreviewKeyDown += OnShortcutKeyDown;
@@ -22,7 +23,7 @@ public sealed partial class SettingsPage : Page
 
     public SettingsViewModel ViewModel { get; }
 
-    public UpdateViewModel Updates { get; }
+    public UpdateNotificationService Updates { get; }
 
     public static string VersionText(string version) => Strings.Format("Settings_Version", version);
 

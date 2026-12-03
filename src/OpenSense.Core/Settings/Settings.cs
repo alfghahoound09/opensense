@@ -40,15 +40,10 @@ public sealed record UiSettings
 /// <summary>A key (Windows virtual-key code) and the modifier keys held with it, as RegisterHotKey takes them.</summary>
 public sealed record KeyShortcut(int Key, bool Control = false, bool Alt = false, bool Shift = false, bool Windows = false);
 
-/// <summary>Update checks against GitHub Releases, per user.</summary>
+/// <summary>Per-user update preference: remembers a version the user chose to decline.</summary>
 public sealed record UpdateSettings
 {
-    /// <summary>Check once a day.</summary>
-    public bool CheckAutomatically { get; init; } = true;
-
-    public DateTimeOffset? LastCheck { get; init; }
-
-    /// <summary>A release tag the user chose to skip; automatic checks stay quiet about it.</summary>
+    /// <summary>A release tag the user declined ("No, stay on current version"); notifications stay quiet until a newer tag ships.</summary>
     public string? SkippedVersion { get; init; }
 }
 

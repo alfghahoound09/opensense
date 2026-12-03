@@ -10,6 +10,7 @@ using OpenSense.App.Services;
 using OpenSense.App.ViewModels;
 using OpenSense.App.Views;
 using OpenSense.Core.Hardware;
+using OpenSense.Core.Updates;
 using Windows.Graphics;
 
 namespace OpenSense.App;
@@ -28,13 +29,12 @@ public sealed partial class MainWindow : Window
     private readonly SettingsService _settings;
     private readonly ToastService _toasts;
 
-    public MainWindow(ShellViewModel shell, MonitorViewModel monitor, UpdateViewModel updates, SettingsService settings, SettingsViewModel settingsPage, SystemViewModel system,
+    public MainWindow(ShellViewModel shell, MonitorViewModel monitor, UpdateNotificationService updates, SettingsService settings, SettingsViewModel settingsPage, SystemViewModel system,
         BatteryViewModel battery, StartupViewModel startup, GpuClocksViewModel gpuClocks, BiosSettingsViewModel bios, NavigationService navigation,
         ToastService toasts)
     {
         Shell = shell;
         Monitor = monitor;
-        Updates = updates;
         _settings = settings;
         _toasts = toasts;
         InitializeComponent();
@@ -49,6 +49,7 @@ public sealed partial class MainWindow : Window
 
         ApplyTheme(settingsPage.Theme);
         settingsPage.ThemeChanged += ApplyTheme;
+        updates.ConfirmUpdate = ConfirmUpdateAsync;
         system.ConfirmGpuSwitch = ConfirmGpuSwitchAsync;
         battery.ConfirmCalibration = ConfirmCalibrationAsync;
         startup.PickPicture = PickPictureAsync;
@@ -86,10 +87,8 @@ public sealed partial class MainWindow : Window
 
     public MonitorViewModel Monitor { get; }
 
-    public UpdateViewModel Updates { get; }
-
     public static Microsoft.UI.Xaml.Media.SolidColorBrush PowerStatusBrush(bool onAc) =>
-        new(onAc ? Windows.UI.Color.FromArgb(255, 0x22, 0xC5, 0x5E) : Windows.UI.Color.FromArgb(255, 0xF5, 0x9E, 0x0B));
+        new(onAc ? Windows.UI.Color.FromArgb(255, 0x4A, 0xDE, 0x80) : Windows.UI.Color.FromArgb(255, 0xFF, 0xB2, 0x24));
 
     /// <summary>Right to left for Arabic, Hebrew and Persian.</summary>
     private static FlowDirection LayoutDirection => AppLanguage.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -111,23 +110,23 @@ public sealed partial class MainWindow : Window
 
     private void ApplyTheme(ElementTheme theme)
     {
-        // Default to Deep Dark OLED unless Light mode is explicitly selected.
+        // Default to Neutral Charcoal Dark unless Light mode is explicitly selected.
         var resolved = theme == ElementTheme.Light ? ElementTheme.Light : ElementTheme.Dark;
         RootGrid.RequestedTheme = resolved;
         var titleBar = AppWindow.TitleBar;
         titleBar.PreferredTheme = resolved == ElementTheme.Light ? TitleBarTheme.Light : TitleBarTheme.Dark;
         if (resolved == ElementTheme.Light)
         {
-            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0x11, 0x14, 0x1C);
-            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(20, 0x11, 0x14, 0x1C);
-            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(36, 0x11, 0x14, 0x1C);
+            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0x18, 0x18, 0x1B);
+            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(20, 0x18, 0x18, 0x1B);
+            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(36, 0x18, 0x18, 0x1B);
         }
         else
         {
-            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0xF3, 0xF4, 0xF6);
+            titleBar.ButtonForegroundColor = Windows.UI.Color.FromArgb(255, 0xEC, 0xEC, 0xEF);
             titleBar.ButtonHoverForegroundColor = Windows.UI.Color.FromArgb(255, 0xFF, 0xFF, 0xFF);
-            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(255, 0x18, 0x1C, 0x27);
-            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(255, 0x1E, 0x23, 0x30);
+            titleBar.ButtonHoverBackgroundColor = Windows.UI.Color.FromArgb(255, 0x23, 0x23, 0x29);
+            titleBar.ButtonPressedBackgroundColor = Windows.UI.Color.FromArgb(255, 0x2C, 0x2C, 0x34);
         }
     }
 
@@ -216,6 +215,42 @@ public sealed partial class MainWindow : Window
     {
         if (sender.DataContext is Notice notice)
             Shell.DismissNoticeCommand.Execute(notice);
+    }
+
+    private async Task<UpdateDecision> ConfirmUpdateAsync(AvailableUpdate update, Version current, InstallKind kind)
+    {
+        var content = new StackPanel { Spacing = 10 };
+        content.Children.Add(new TextBlock
+        {
+            Text = Strings.Format("Update_PromptMessage", current.ToString(3), update.Version.ToString(3)),
+            TextWrapping = TextWrapping.Wrap,
+        });
+        content.Children.Add(new TextBlock
+        {
+            Text = update.Asset is null
+                ? Strings.Get("Update_NoAsset")
+                : Strings.Get(kind == InstallKind.Installer ? "Update_InstallerHint" : "Update_PortableHint"),
+            Style = (Style)Application.Current.Resources["CaptionMutedStyle"],
+            TextWrapping = TextWrapping.Wrap,
+        });
+        content.Children.Add(new HyperlinkButton
+        {
+            Content = Strings.Get("Update_WhatsNew/Content"),
+            NavigateUri = update.ReleasePage,
+            Padding = new Thickness(0),
+        });
+
+        var dialog = Dialog(Strings.Format("Update_BannerTitle", update.Version.ToString(3)), content);
+        dialog.PrimaryButtonText = Strings.Get("Update_Install/Content");
+        dialog.SecondaryButtonText = Strings.Format("Update_PromptStay", current.ToString(3));
+        dialog.CloseButtonText = "";
+        dialog.DefaultButton = ContentDialogButton.Primary;
+        return await dialog.ShowAsync() switch
+        {
+            ContentDialogResult.Primary => UpdateDecision.Install,
+            ContentDialogResult.Secondary => UpdateDecision.Decline,
+            _ => UpdateDecision.Dismiss,
+        };
     }
 
     private async Task<bool?> ConfirmGpuSwitchAsync(GpuMode mode)

@@ -1872,20 +1872,6 @@ GPU: {1}</value>
     <value>Mentre estan desactivats, el portàtil es manté en el mode per defecte.</value>
     <comment>They = the operating modes.</comment>
   </data>
-  <data name="Settings_Updates.Text" xml:space="preserve">
-    <value>Actualitzacions</value>
-    <comment>Section title: app updates.</comment>
-  </data>
-  <data name="Settings_CheckNow.Content" xml:space="preserve">
-    <value>Comprova-ho ara</value>
-    <comment>Button: check for updates now.</comment>
-  </data>
-  <data name="Settings_AutoUpdate.Header" xml:space="preserve">
-    <value>Cerca actualitzacions automàticament</value>
-  </data>
-  <data name="Settings_AutoUpdate.Description" xml:space="preserve">
-    <value>Un cop al dia, a les versions del projecte a GitHub. Abans d'instal·lar-les, les baixades es comproven amb la suma de verificació SHA-256 que publica GitHub.</value>
-  </data>
   <data name="Settings_Troubleshooting.Text" xml:space="preserve">
     <value>Resolució de problemes</value>
     <comment>Section title.</comment>
@@ -1942,9 +1928,17 @@ GPU: {1}</value>
     <value>Novetats</value>
     <comment>Link to the release notes.</comment>
   </data>
-  <data name="Update_Skip.Content" xml:space="preserve">
-    <value>Omet aquesta versió</value>
-    <comment>Link.</comment>
+  <data name="Update_AvailablePill" xml:space="preserve">
+    <value>Actualització disponible</value>
+    <comment>Short Dashboard notification title shown when a new CI/CD release is available.</comment>
+  </data>
+  <data name="Update_PromptStay" xml:space="preserve">
+    <value>Mantenir {0}</value>
+    <comment>Decline button in update confirmation dialog; {0} = current version number.</comment>
+  </data>
+  <data name="Update_PromptMessage" xml:space="preserve">
+    <value>Voleu actualitzar de {0} a {1}?</value>
+    <comment>Confirmation question when user clicks Update available; {0} = current version, {1} = new version.</comment>
   </data>
   <data name="Update_BannerTitle" xml:space="preserve">
     <value>L'OpenSense {0} està disponible</value>
@@ -1965,35 +1959,9 @@ GPU: {1}</value>
     <value>Fes clic a «Actualitza ara» per substituir aquesta còpia portable i tornar-la a obrir.</value>
     <comment>'Update now' = Update_Install.Content.</comment>
   </data>
-  <data name="Update_Checking" xml:space="preserve">
-    <value>S'estan cercant actualitzacions…</value>
-  </data>
-  <data name="Update_UpToDate" xml:space="preserve">
-    <value>Actualitzat. {0}</value>
-    <comment>{0} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Skipped" xml:space="preserve">
-    <value>S'ha omès la versió {0}. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_Available" xml:space="preserve">
-    <value>La versió {0} està disponible. {1}</value>
-    <comment>{0} = a version number; {1} = Update_LastChecked or Update_NotChecked.</comment>
-  </data>
-  <data name="Update_LastChecked" xml:space="preserve">
-    <value>Última comprovació: {0}.</value>
-    <comment>{0} = a date and time.</comment>
-  </data>
-  <data name="Update_NotChecked" xml:space="preserve">
-    <value>Encara no s'ha comprovat.</value>
-  </data>
   <data name="Update_OpenToUpdate" xml:space="preserve">
     <value>Obre l'OpenSense per actualitzar-lo.</value>
     <comment>Notification balloon.</comment>
-  </data>
-  <data name="Update_CheckFailed" xml:space="preserve">
-    <value>No s'han pogut cercar actualitzacions: {0}</value>
-    <comment>{0} = a technical error message.</comment>
   </data>
   <data name="Update_Cancelled" xml:space="preserve">
     <value>S'ha cancel·lat l'actualització.</value>
@@ -2075,5 +2043,20 @@ Detalls: {1}</value>
   <data name="Navigation_Retry" xml:space="preserve">
     <value>Torna-ho a provar</value>
     <comment>Button to retry opening the page after a navigation failure.</comment>
+  </data>
+  <data name="Settings_Updates.Text" xml:space="preserve">
+    <value>Actualitzacions</value>
+  </data>
+  <data name="Settings_CheckNow.Content" xml:space="preserve">
+    <value>Comprova-ho ara</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>S&apos;estan cercant actualitzacions…</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>No s&apos;han pogut cercar actualitzacions: {0}</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Actualitzat.</value>
   </data>
 </root>
