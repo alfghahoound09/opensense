@@ -354,6 +354,26 @@ public sealed class UpdateMonitorTests
         await Assert.ThrowsAsync<HttpRequestException>(() => monitor.ForceCheckAsync(TestContext.Current.CancellationToken));
     }
 
+    [Fact]
+    public async Task Dispose_during_inflight_checks_does_not_throw_ObjectDisposedException()
+    {
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var handler = new BlockingGitHub(entered, release, ReleaseJson("v0.2.0"));
+        var updater = new GitHubUpdater(new HttpClient(handler), new UpdaterOptions("owner/opensense", new Version(0, 1, 0)), NullLogger<GitHubUpdater>.Instance);
+        var monitor = new UpdateMonitor(updater, InstallKind.Installer, () => null, NullLogger<UpdateMonitor>.Instance);
+
+        var inflight = monitor.ForceCheckAsync(TestContext.Current.CancellationToken);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        // Dispose while the HTTP request is still in flight; finishing the request must not throw ObjectDisposedException.
+        monitor.Dispose();
+        release.SetResult();
+
+        Assert.Null(await inflight);
+        Assert.Null(await monitor.CheckOnceAsync(TestContext.Current.CancellationToken));
+    }
+
     private static async Task WaitUntilAsync(Func<bool> condition)
     {
         for (var i = 0; i < 100 && !condition(); i++)
@@ -403,6 +423,19 @@ public sealed class UpdateMonitorTests
             };
             response.Headers.ETag = new EntityTagHeaderValue(_etag);
             return Task.FromResult(response);
+        }
+    }
+
+    private sealed class BlockingGitHub(TaskCompletionSource entered, TaskCompletionSource release, string releaseJson) : HttpMessageHandler
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            entered.TrySetResult();
+            await release.Task.WaitAsync(cancellationToken);
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(releaseJson, Encoding.UTF8, "application/json"),
+            };
         }
     }
 }

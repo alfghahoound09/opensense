@@ -15,7 +15,7 @@ OpenSense `v0.4.0` refines the interface into a crisp, zero-glow **Minimalist Ne
 | `ObsidianCanvasBrush` | `#121215` | `#F5F7FA` | Root application window canvas & main content pane |
 | `ObsidianSidebarBrush` | `#0E0E11` | `#ECEFF4` | Left NavigationView pane (216 px) and custom TitleBar |
 | `ObsidianCardBrush` / `ObsidianCardSolidBrush` | `#18181C` *(flat, no gradient)* | `#FFFFFF` | Bento telemetry cards, grouped settings containers |
-| `ObsidianHoverBrush` / `ObsidianElevatedBrush` | `#232329` | `#E5EAF2` | Hover surfaces, segmented tracks, slider tracks, stepper buttons |
+| `ObsidianHoverBrush` | `#232329` | `#E5EAF2` | Hover surfaces, segmented tracks, slider tracks, stepper buttons, status badges |
 | `ObsidianCardInnerBrush` | `#111114` | `#F1F4F8` | Inset chart wells, rotor rings, keyboard preview well |
 | `ObsidianBorderBrush` | `#27272C` (1 px hairline) | `#16000000` | 1 px card borders and internal hairline dividers |
 | `ObsidianBorderStrongBrush` | `#3A3A42` | `#2E000000` | Focused / hover interactive borders |

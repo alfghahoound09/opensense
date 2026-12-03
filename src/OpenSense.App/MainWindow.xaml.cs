@@ -66,14 +66,8 @@ public sealed partial class MainWindow : Window
         navigation.Requested += NavigateTo;
         ContentFrame.NavigationFailed += (_, e) =>
         {
-            Serilog.Log.Error(e.Exception, "Navigation to {Page} failed", e.SourcePageType.Name);
             e.Handled = true;
-            // Say so, rather than leave the last page (or nothing) under the selected item.
-            _failedPage = e.SourcePageType;
-            NavigationFailedBar.Title = Strings.Get("Navigation_FailedTitle");
-            NavigationFailedBar.Message = e.Exception.Message;
-            NavigationRetryButton.Content = Strings.Get("Navigation_Retry");
-            NavigationFailedBar.IsOpen = true;
+            ShowNavigationFailure(e.SourcePageType, e.Exception);
         };
         ContentFrame.Navigated += (_, _) => NavigationFailedBar.IsOpen = false;
         shell.PropertyChanged += (_, e) =>
@@ -169,7 +163,7 @@ public sealed partial class MainWindow : Window
                 return;
             }
             // The built-in Settings item only exists once the NavigationView has laid out; select it then.
-            ContentFrame.Navigate(typeof(SettingsPage));
+            TryNavigate(typeof(SettingsPage));
             void SelectWhenReady(object? sender, object e)
             {
                 if (Nav.SettingsItem is not { } item)
@@ -189,7 +183,7 @@ public sealed partial class MainWindow : Window
         var tag = args.IsSettingsSelected ? "settings" : (args.SelectedItem as NavigationViewItem)?.Tag as string;
         Serilog.Log.Debug("Navigation selected {Page}", tag);
         if (tag is not null && Pages.TryGetValue(tag, out var type) && ContentFrame.CurrentSourcePageType != type)
-            ContentFrame.Navigate(type, null, args.RecommendedNavigationTransitionInfo ?? new EntranceNavigationTransitionInfo());
+            TryNavigate(type, args.RecommendedNavigationTransitionInfo ?? new EntranceNavigationTransitionInfo());
     }
 
     private void OnPaneToggleRequested(TitleBar sender, object args) => Nav.IsPaneOpen = !Nav.IsPaneOpen;
@@ -201,7 +195,37 @@ public sealed partial class MainWindow : Window
     {
         NavigationFailedBar.IsOpen = false;
         if (_failedPage is { } page)
-            ContentFrame.Navigate(page);
+            TryNavigate(page);
+    }
+
+    /// <summary>
+    /// Navigates safely so synchronous XAML/constructor failures display <see cref="NavigationFailedBar"/>
+    /// instead of crashing the app process and tearing down <see cref="NitroSenseKey"/>.
+    /// </summary>
+    private void TryNavigate(Type pageType, NavigationTransitionInfo? transition = null)
+    {
+        try
+        {
+            if (transition is not null)
+                ContentFrame.Navigate(pageType, null, transition);
+            else
+                ContentFrame.Navigate(pageType);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            ShowNavigationFailure(pageType, ex);
+        }
+    }
+
+    private void ShowNavigationFailure(Type pageType, Exception ex)
+    {
+        Serilog.Log.Error(ex, "Navigation to {Page} failed", pageType.Name);
+        // Say so, rather than leave the last page (or nothing) under the selected item.
+        _failedPage = pageType;
+        NavigationFailedBar.Title = Strings.Get("Navigation_FailedTitle");
+        NavigationFailedBar.Message = ex.Message;
+        NavigationRetryButton.Content = Strings.Get("Navigation_Retry");
+        NavigationFailedBar.IsOpen = true;
     }
 
     /// <summary>The title bar's template sets the app name in the 12 px caption style; use the navigation items' 14 px.</summary>

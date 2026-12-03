@@ -24,7 +24,7 @@ public sealed partial class UpdateMonitor : IDisposable
 
     private string? _etag;
     private AvailableUpdate? _latest;
-    private bool _disposed;
+    private int _disposed;
 
     public UpdateMonitor(
         GitHubUpdater updater,
@@ -48,6 +48,8 @@ public sealed partial class UpdateMonitor : IDisposable
 
     public AvailableUpdate? Latest => _latest;
 
+    private bool IsDisposed => Volatile.Read(ref _disposed) != 0;
+
     /// <summary>Raised when a newer, non-declined release is detected from CI/CD.</summary>
     public event Action<AvailableUpdate>? UpdateAvailable;
 
@@ -60,34 +62,50 @@ public sealed partial class UpdateMonitor : IDisposable
     /// </summary>
     public async Task<AvailableUpdate?> ForceCheckAsync(CancellationToken cancellationToken = default)
     {
-        if (_disposed)
+        if (IsDisposed)
             return null;
-        await _checkGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+        var acquired = false;
         try
         {
-            if (_disposed)
+            await _checkGate.WaitAsync(cancellationToken).ConfigureAwait(false);
+            acquired = true;
+            if (IsDisposed)
                 return null;
             var result = await _updater.CheckWithETagAsync(_kind, etag: null, cancellationToken).ConfigureAwait(false);
+            if (IsDisposed)
+                return null;
             _etag = result.ETag;
             _latest = result.Update;
             return _latest;
         }
+        catch (ObjectDisposedException) when (IsDisposed)
+        {
+            return null;
+        }
         finally
         {
-            _checkGate.Release();
+            if (acquired)
+                ReleaseGateSafely();
         }
     }
 
     /// <summary>Runs one conditional ETag check against GitHub Releases.</summary>
     public async Task<AvailableUpdate?> CheckOnceAsync(CancellationToken cancellationToken = default)
     {
-        if (_disposed)
+        if (IsDisposed)
             return null;
-        if (!await _checkGate.WaitAsync(0, cancellationToken).ConfigureAwait(false))
-            return _latest;
+        var acquired = false;
         try
         {
+            if (!await _checkGate.WaitAsync(0, cancellationToken).ConfigureAwait(false))
+                return _latest;
+            acquired = true;
+            if (IsDisposed)
+                return null;
+
             var result = await _updater.CheckWithETagAsync(_kind, _etag, cancellationToken).ConfigureAwait(false);
+            if (IsDisposed)
+                return null;
             if (result.NotModified)
             {
                 if (_latest is { } current && string.Equals(current.Tag, _getDeclinedTag(), StringComparison.OrdinalIgnoreCase))
@@ -112,15 +130,20 @@ public sealed partial class UpdateMonitor : IDisposable
             }
             return update;
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+        catch (ObjectDisposedException) when (IsDisposed)
         {
-            if (!cancellationToken.IsCancellationRequested)
+            return null;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException or IOException)
+        {
+            if (!cancellationToken.IsCancellationRequested && !IsDisposed)
                 LogCheckFailed(ex);
             return _latest;
         }
         finally
         {
-            _checkGate.Release();
+            if (acquired)
+                ReleaseGateSafely();
         }
     }
 
@@ -138,7 +161,11 @@ public sealed partial class UpdateMonitor : IDisposable
             while (await timer.WaitForNextTickAsync(stoppingToken).ConfigureAwait(false))
                 await CheckOnceAsync(stoppingToken).ConfigureAwait(false);
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested || IsDisposed)
+        {
+            // Normal shutdown.
+        }
+        catch (ObjectDisposedException) when (IsDisposed)
         {
             // Normal shutdown.
         }
@@ -146,10 +173,21 @@ public sealed partial class UpdateMonitor : IDisposable
 
     public void Dispose()
     {
-        if (_disposed)
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
             return;
-        _disposed = true;
         _checkGate.Dispose();
+    }
+
+    private void ReleaseGateSafely()
+    {
+        try
+        {
+            _checkGate.Release();
+        }
+        catch (ObjectDisposedException)
+        {
+            // Dispose() ran while an async check was exiting.
+        }
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "New release detected: {Tag}")]

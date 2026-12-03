@@ -41,10 +41,11 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
     private readonly ILogger<UpdateNotificationService> _log;
     private readonly UpdateMonitor _monitor;
     private readonly CancellationTokenSource _cts = new();
+    private readonly CancellationToken _stopToken;
 
     private string? _toastedTag;
-    private bool _started;
-    private bool _disposed;
+    private int _started;
+    private int _disposed;
 
     public UpdateNotificationService(
         GitHubUpdater updater,
@@ -59,6 +60,7 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
         _toasts = toasts;
         _dispatcher = dispatcher;
         _log = log;
+        _stopToken = _cts.Token;
         Kind = UpdateInstaller.DetectKind();
         _monitor = new UpdateMonitor(
             updater,
@@ -67,6 +69,8 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
             monitorLog);
         _monitor.UpdateAvailable += OnUpdateAvailable;
     }
+
+    private bool IsDisposed => Volatile.Read(ref _disposed) != 0;
 
     public InstallKind Kind { get; }
 
@@ -119,25 +123,58 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
     /// <summary>Starts the background conditional ETag monitor and wake listener.</summary>
     public void Start()
     {
-        if (_started || _disposed)
+        if (IsDisposed || Interlocked.Exchange(ref _started, 1) != 0)
             return;
-        _started = true;
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
-        _ = Task.Run(() => _monitor.RunAsync(_cts.Token), _cts.Token);
+        _ = RunBackgroundAsync(() => _monitor.RunAsync(_stopToken));
     }
 
     private void OnPowerModeChanged(object? sender, PowerModeChangedEventArgs e)
     {
-        if (e.Mode == PowerModes.Resume && !_disposed)
-            _ = Task.Run(() => _monitor.CheckOnceAsync(_cts.Token), _cts.Token);
+        if (e.Mode == PowerModes.Resume && !IsDisposed)
+            _ = RunBackgroundAsync(() => _monitor.CheckOnceAsync(_stopToken));
+    }
+
+    private async Task RunBackgroundAsync(Func<Task> work)
+    {
+        try
+        {
+            await Task.Run(work, _stopToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (_stopToken.IsCancellationRequested || IsDisposed)
+        {
+            // Normal shutdown.
+        }
+        catch (ObjectDisposedException) when (IsDisposed)
+        {
+            // Normal shutdown while a wake event raced Dispose().
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            LogBackgroundWorkerFailed(ex);
+        }
+    }
+
+    private void RunOnUi(Action action)
+    {
+        if (IsDisposed)
+            return;
+        if (_dispatcher.HasThreadAccess)
+        {
+            action();
+            return;
+        }
+        _dispatcher.TryEnqueue(() =>
+        {
+            if (!IsDisposed)
+                action();
+        });
     }
 
     private void OnUpdateAvailable(AvailableUpdate update)
     {
-        _dispatcher.TryEnqueue(() =>
+        RunOnUi(() =>
         {
-            if (_disposed)
-                return;
             Available = update;
             InstallProblem = null;
             Status = Strings.Format("Update_BannerTitle", update.Version.ToString(3));
@@ -157,43 +194,61 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
     [RelayCommand(CanExecute = nameof(CanCheck))]
     private async Task CheckNowAsync()
     {
-        if (_disposed)
+        if (IsDisposed)
             return;
 
-        IsChecking = true;
-        Status = Strings.Get("Update_Checking");
+        RunOnUi(() =>
+        {
+            IsChecking = true;
+            Status = Strings.Get("Update_Checking");
+        });
         try
         {
-            var update = await _monitor.ForceCheckAsync(_cts.Token);
-            if (_disposed)
+            var update = await Task.Run(() => _monitor.ForceCheckAsync(_stopToken), _stopToken);
+            if (IsDisposed)
                 return;
 
-            if (update is not null)
+            RunOnUi(() =>
             {
-                if (string.Equals(_settings.Current.Updates.SkippedVersion, update.Tag, StringComparison.OrdinalIgnoreCase))
-                    _settings.Update(s => s with { Updates = s.Updates with { SkippedVersion = null } });
-                Available = update;
-                InstallProblem = null;
-                Status = Strings.Format("Update_BannerTitle", update.Version.ToString(3));
-            }
-            else
-            {
-                Available = null;
-                InstallProblem = null;
-                Status = Strings.Get("Update_UpToDate");
-            }
+                if (update is not null)
+                {
+                    if (string.Equals(_settings.Current.Updates.SkippedVersion, update.Tag, StringComparison.OrdinalIgnoreCase))
+                        _settings.Update(s => s with { Updates = s.Updates with { SkippedVersion = null } });
+                    Available = update;
+                    InstallProblem = null;
+                    Status = Strings.Format("Update_BannerTitle", update.Version.ToString(3));
+                }
+                else
+                {
+                    Available = null;
+                    InstallProblem = null;
+                    Status = Strings.Get("Update_UpToDate");
+                }
+            });
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+        catch (OperationCanceledException ex)
         {
-            if (!_disposed && !_cts.IsCancellationRequested)
+            if (!IsDisposed && !_stopToken.IsCancellationRequested)
             {
                 LogManualCheckFailed(ex);
-                Status = Strings.Format("Update_CheckFailed", ex.Message);
+                RunOnUi(() => Status = Strings.Format("Update_CheckFailed", ex.Message));
+            }
+        }
+        catch (ObjectDisposedException) when (IsDisposed)
+        {
+            // Normal shutdown while manual check was in flight.
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or IOException)
+        {
+            if (!IsDisposed && !_stopToken.IsCancellationRequested)
+            {
+                LogManualCheckFailed(ex);
+                RunOnUi(() => Status = Strings.Format("Update_CheckFailed", ex.Message));
             }
         }
         finally
         {
-            IsChecking = false;
+            RunOnUi(() => IsChecking = false);
         }
     }
 
@@ -224,9 +279,12 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
     {
         _settings.Update(s => s with { Updates = s.Updates with { SkippedVersion = update.Tag } });
         _monitor.ClearLatest();
-        Available = null;
-        InstallProblem = null;
-        Status = "";
+        RunOnUi(() =>
+        {
+            Available = null;
+            InstallProblem = null;
+            Status = "";
+        });
         LogDeclined(update.Tag);
     }
 
@@ -238,20 +296,29 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
             return;
         }
 
-        IsDownloading = true;
-        DownloadProgress = 0;
-        InstallProblem = null;
+        RunOnUi(() =>
+        {
+            IsDownloading = true;
+            DownloadProgress = 0;
+            InstallProblem = null;
+        });
         try
         {
             var path = Path.Combine(UpdateInstaller.DownloadDirectory, asset.Name);
-            await _updater.DownloadAsync(asset, path, new Progress<double>(p => DownloadProgress = p), _cts.Token);
+            var progress = new Progress<double>(p => RunOnUi(() => DownloadProgress = p));
+            await _updater.DownloadAsync(asset, path, progress, _stopToken);
+            if (IsDisposed)
+                return;
 
             if (Kind == InstallKind.Installer)
             {
                 if (!UpdateInstaller.StartSetup(path))
                 {
-                    InstallProblem = Strings.Get("Update_Cancelled");
-                    Status = InstallProblem;
+                    RunOnUi(() =>
+                    {
+                        InstallProblem = Strings.Get("Update_Cancelled");
+                        Status = InstallProblem;
+                    });
                     return;
                 }
             }
@@ -261,30 +328,40 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
             }
 
             LogInstalling(update.Tag, Kind);
-            App.Current.Quit();
+            RunOnUi(App.Current.Quit);
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or UnauthorizedAccessException
+        catch (OperationCanceledException ex) when (_stopToken.IsCancellationRequested || IsDisposed)
+        {
+            _ = ex;
+        }
+        catch (ObjectDisposedException) when (IsDisposed)
+        {
+            // Normal shutdown while download was in flight.
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException or UnauthorizedAccessException
                                        or UpdateVerificationException or InvalidDataException or Win32Exception)
         {
             LogInstallFailed(ex);
             var reason = ex is UpdateVerificationException verification
                 ? Strings.Get(verification.Failure == VerificationFailure.NoDigest ? "Update_NoDigest" : "Update_DigestMismatch")
                 : ex.Message;
-            InstallProblem = Strings.Format("Update_Failed", reason);
-            Status = InstallProblem;
+            RunOnUi(() =>
+            {
+                InstallProblem = Strings.Format("Update_Failed", reason);
+                Status = InstallProblem;
+            });
         }
         finally
         {
-            IsDownloading = false;
+            RunOnUi(() => IsDownloading = false);
         }
     }
 
     public void Dispose()
     {
-        if (_disposed)
+        if (Interlocked.Exchange(ref _disposed, 1) != 0)
             return;
-        _disposed = true;
-        if (_started)
+        if (Volatile.Read(ref _started) != 0)
             SystemEvents.PowerModeChanged -= OnPowerModeChanged;
         _monitor.UpdateAvailable -= OnUpdateAvailable;
         _cts.Cancel();
@@ -303,4 +380,7 @@ public sealed partial class UpdateNotificationService : ObservableObject, IDispo
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Manual update check failed")]
     private partial void LogManualCheckFailed(Exception ex);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Background update monitor worker failed")]
+    private partial void LogBackgroundWorkerFailed(Exception ex);
 }
