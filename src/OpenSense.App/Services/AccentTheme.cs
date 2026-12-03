@@ -3,7 +3,7 @@ namespace OpenSense.App.Services;
 /// <summary>RGBA colour token kept independent of WinUI so accent presets can be unit tested directly.</summary>
 public readonly record struct ThemeRgba(byte A, byte R, byte G, byte B);
 
-/// <summary>One selectable accent preset in the Deep Dark Obsidian design system.</summary>
+/// <summary>One selectable accent preset in the Neutral Charcoal Dark design system.</summary>
 public sealed record AccentThemePreset(
     string Id,
     string DisplayName,
@@ -14,8 +14,8 @@ public sealed record AccentThemePreset(
     ThemeRgba AccentContrast);
 
 /// <summary>
-/// Built-in accent presets matching the Deep Dark Obsidian design system.
-/// Monochrome ("Mono") is the default on first launch.
+/// Five dark-mode-calibrated accent presets matching the Minimalist Neutral Charcoal Dark design system.
+/// Monochrome ("Mono") is the default on initial load; all five pair with #121215 contrast text.
 /// </summary>
 public static class AccentThemes
 {
@@ -24,20 +24,20 @@ public static class AccentThemes
     public static AccentThemePreset Monochrome { get; } = new(
         "monochrome",
         "Mono",
-        Accent: new(0xFF, 0xF3, 0xF4, 0xF6),
+        Accent: new(0xFF, 0xEC, 0xEC, 0xEF),
         AccentHover: new(0xFF, 0xFF, 0xFF, 0xFF),
-        AccentSoft: new(0x1F, 0xF3, 0xF4, 0xF6),
-        AccentGlow: new(0x3D, 0xF3, 0xF4, 0xF6),
-        AccentContrast: new(0xFF, 0x07, 0x08, 0x0B));
+        AccentSoft: new(0x1A, 0xEC, 0xEC, 0xEF),
+        AccentGlow: new(0x3D, 0xEC, 0xEC, 0xEF),
+        AccentContrast: new(0xFF, 0x12, 0x12, 0x15));
 
     public static AccentThemePreset Crimson { get; } = new(
         "crimson",
         "Crimson",
-        Accent: new(0xFF, 0xEF, 0x44, 0x44),
-        AccentHover: new(0xFF, 0xF8, 0x71, 0x71),
-        AccentSoft: new(0x24, 0xEF, 0x44, 0x44),
-        AccentGlow: new(0x47, 0xEF, 0x44, 0x44),
-        AccentContrast: new(0xFF, 0xFF, 0xFF, 0xFF));
+        Accent: new(0xFF, 0xF8, 0x71, 0x71),
+        AccentHover: new(0xFF, 0xFC, 0xA5, 0xA5),
+        AccentSoft: new(0x24, 0xF8, 0x71, 0x71),
+        AccentGlow: new(0x57, 0xF8, 0x71, 0x71),
+        AccentContrast: new(0xFF, 0x12, 0x12, 0x15));
 
     public static AccentThemePreset Cyan { get; } = new(
         "cyan",
@@ -45,26 +45,26 @@ public static class AccentThemes
         Accent: new(0xFF, 0x38, 0xBD, 0xF8),
         AccentHover: new(0xFF, 0x7D, 0xD3, 0xFC),
         AccentSoft: new(0x24, 0x38, 0xBD, 0xF8),
-        AccentGlow: new(0x47, 0x38, 0xBD, 0xF8),
-        AccentContrast: new(0xFF, 0x07, 0x08, 0x0B));
+        AccentGlow: new(0x57, 0x38, 0xBD, 0xF8),
+        AccentContrast: new(0xFF, 0x12, 0x12, 0x15));
 
     public static AccentThemePreset Emerald { get; } = new(
         "emerald",
         "Emerald",
-        Accent: new(0xFF, 0x10, 0xB9, 0x81),
-        AccentHover: new(0xFF, 0x34, 0xD3, 0x99),
-        AccentSoft: new(0x24, 0x10, 0xB9, 0x81),
-        AccentGlow: new(0x47, 0x10, 0xB9, 0x81),
-        AccentContrast: new(0xFF, 0x07, 0x08, 0x0B));
+        Accent: new(0xFF, 0x34, 0xD3, 0x99),
+        AccentHover: new(0xFF, 0x6E, 0xE7, 0xB7),
+        AccentSoft: new(0x24, 0x34, 0xD3, 0x99),
+        AccentGlow: new(0x57, 0x34, 0xD3, 0x99),
+        AccentContrast: new(0xFF, 0x12, 0x12, 0x15));
 
     public static AccentThemePreset Violet { get; } = new(
         "violet",
         "Violet",
-        Accent: new(0xFF, 0x8B, 0x5C, 0xF6),
-        AccentHover: new(0xFF, 0xA7, 0x8B, 0xFA),
-        AccentSoft: new(0x29, 0x8B, 0x5C, 0xF6),
-        AccentGlow: new(0x4D, 0x8B, 0x5C, 0xF6),
-        AccentContrast: new(0xFF, 0xFF, 0xFF, 0xFF));
+        Accent: new(0xFF, 0xA7, 0x8B, 0xFA),
+        AccentHover: new(0xFF, 0xC4, 0xB5, 0xFD),
+        AccentSoft: new(0x26, 0xA7, 0x8B, 0xFA),
+        AccentGlow: new(0x59, 0xA7, 0x8B, 0xFA),
+        AccentContrast: new(0xFF, 0x12, 0x12, 0x15));
 
     /// <summary>Ordered presets shown in Settings → Appearance.</summary>
     public static IReadOnlyList<AccentThemePreset> All { get; } =

@@ -4,102 +4,98 @@
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
 
     <ResourceDictionary.ThemeDictionaries>
-        <!-- Deep Dark OLED Obsidian & Slate (Default) -->
+        <!-- Flat Minimalist Neutral Charcoal Dark (Default) -->
         <ResourceDictionary x:Key="Default">
-            <!-- Core surface & text tokens -->
-            <SolidColorBrush x:Key="ObsidianCanvasBrush" Color="#FF07080B" />
-            <SolidColorBrush x:Key="ObsidianSidebarBrush" Color="#FF0B0D12" />
-            <LinearGradientBrush x:Key="ObsidianCardBrush" StartPoint="0.5,0" EndPoint="0.5,1">
-                <GradientStop Offset="0" Color="#FF161923" />
-                <GradientStop Offset="0.45" Color="#FF11141C" />
-                <GradientStop Offset="1" Color="#FF11141C" />
-            </LinearGradientBrush>
-            <SolidColorBrush x:Key="ObsidianCardSolidBrush" Color="#FF11141C" />
-            <SolidColorBrush x:Key="ObsidianCardInnerBrush" Color="#FF0A0C10" />
-            <SolidColorBrush x:Key="ObsidianHoverBrush" Color="#FF181C27" />
-            <SolidColorBrush x:Key="ObsidianBorderBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="ObsidianTopHighlightBrush" Color="#1CFFFFFF" />
-            <SolidColorBrush x:Key="ObsidianTextPrimaryBrush" Color="#FFF3F4F6" />
-            <SolidColorBrush x:Key="ObsidianTextSecondaryBrush" Color="#FF8A93A6" />
-            <SolidColorBrush x:Key="ObsidianToggleOffTrackBrush" Color="#FF1E2330" />
-            <SolidColorBrush x:Key="ObsidianToggleOffThumbBrush" Color="#FF94A3B8" />
+            <!-- Semantic surface, border & text tokens -->
+            <SolidColorBrush x:Key="ObsidianCanvasBrush" Color="#FF121215" />
+            <SolidColorBrush x:Key="ObsidianSidebarBrush" Color="#FF0E0E11" />
+            <SolidColorBrush x:Key="ObsidianCardBrush" Color="#FF18181C" />
+            <SolidColorBrush x:Key="ObsidianCardSolidBrush" Color="#FF18181C" />
+            <SolidColorBrush x:Key="ObsidianCardInnerBrush" Color="#FF111114" />
+            <SolidColorBrush x:Key="ObsidianHoverBrush" Color="#FF232329" />
+            <SolidColorBrush x:Key="ObsidianBorderBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="ObsidianTopHighlightBrush" Color="#FF3A3A42" />
+            <SolidColorBrush x:Key="ObsidianTextPrimaryBrush" Color="#FFECECEF" />
+            <SolidColorBrush x:Key="ObsidianTextSecondaryBrush" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="ObsidianToggleOffTrackBrush" Color="#FF232329" />
+            <SolidColorBrush x:Key="ObsidianToggleOffThumbBrush" Color="#FFA1A1AA" />
 
             <!-- Win2D / Gauge / Chart tracks -->
-            <SolidColorBrush x:Key="GaugeTrackBrush" Color="#FF1E2330" />
-            <SolidColorBrush x:Key="ChartGridBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="ZoneOffBrush" Color="#24FFFFFF" />
+            <SolidColorBrush x:Key="GaugeTrackBrush" Color="#FF232329" />
+            <SolidColorBrush x:Key="ChartGridBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="ZoneOffBrush" Color="#FF2A2A32" />
 
-            <!-- WinUI Lightweight Styling overrides for OLED consistency -->
-            <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FF07080B" />
-            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF07080B" />
-            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF0B0D12" />
-            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF0B0D12" />
-            <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FF0B0D12" />
-            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#FF181C27" />
-            <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#FF1E2330" />
-            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FF8A93A6" />
-            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="#FFF3F4F6" />
+            <!-- WinUI Lightweight Styling overrides (flat desktop charcoal) -->
+            <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FF121215" />
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#FF121215" />
+            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF0E0E11" />
+            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF0E0E11" />
+            <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FF0E0E11" />
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#FF1F1F24" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#FF232329" />
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="#FFECECEF" />
 
-            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF11141C" />
-            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF0A0C10" />
-            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF0A0C10" />
-            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF151924" />
-            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF181C27" />
-            <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF0E1118" />
-            <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#FF0A0C10" />
-            <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#FF181C27" />
-            <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#FF131722" />
-            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#14FFFFFF" />
-            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#1CFFFFFF" />
-            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFF3F4F6" />
-            <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FF8A93A6" />
-            <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF646D82" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF18181C" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF111114" />
+            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF111114" />
+            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF1E1E24" />
+            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF232329" />
+            <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF18181C" />
+            <SolidColorBrush x:Key="ControlAltFillColorSecondaryBrush" Color="#FF111114" />
+            <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#FF232329" />
+            <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#FF1C1C21" />
+            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF3A3A42" />
+            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFECECEF" />
+            <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF71717A" />
 
-            <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="#FF1E2330" />
-            <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="#FF262D3E" />
-            <SolidColorBrush x:Key="ToggleSwitchFillOffPressed" Color="#FF2B3347" />
-            <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#18FFFFFF" />
-            <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="#24FFFFFF" />
-            <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#FF94A3B8" />
-            <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="#FFCBD5E1" />
-            <SolidColorBrush x:Key="SliderTrackFill" Color="#FF1E2330" />
-            <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#FF283044" />
-            <SolidColorBrush x:Key="ProgressBarBackground" Color="#FF1E2330" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="#FF232329" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="#FF2C2C34" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOffPressed" Color="#FF32323B" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#FF3A3A42" />
+            <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver" Color="#FF52525B" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver" Color="#FFECECEF" />
+            <SolidColorBrush x:Key="SliderTrackFill" Color="#FF232329" />
+            <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#FF2C2C34" />
+            <SolidColorBrush x:Key="ProgressBarBackground" Color="#FF232329" />
 
-            <SolidColorBrush x:Key="SettingsCardBackground" Color="#FF11141C" />
-            <SolidColorBrush x:Key="SettingsCardBackgroundPointerOver" Color="#FF181C27" />
-            <SolidColorBrush x:Key="SettingsCardBorderBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="SettingsExpanderHeaderBackground" Color="#FF11141C" />
-            <SolidColorBrush x:Key="SettingsExpanderItemBackground" Color="#FF0D1017" />
-            <SolidColorBrush x:Key="SettingsExpanderBorderBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="SegmentedBackground" Color="#FF0A0C10" />
-            <SolidColorBrush x:Key="SegmentedBorderBrush" Color="#11FFFFFF" />
-            <SolidColorBrush x:Key="SegmentedItemForeground" Color="#FF8A93A6" />
-            <SolidColorBrush x:Key="SegmentedItemForegroundPointerOver" Color="#FFF3F4F6" />
-            <SolidColorBrush x:Key="SegmentedItemBackgroundPointerOver" Color="#FF181C27" />
+            <SolidColorBrush x:Key="SettingsCardBackground" Color="#FF18181C" />
+            <SolidColorBrush x:Key="SettingsCardBackgroundPointerOver" Color="#FF1F1F25" />
+            <SolidColorBrush x:Key="SettingsCardBorderBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="SettingsExpanderHeaderBackground" Color="#FF18181C" />
+            <SolidColorBrush x:Key="SettingsExpanderItemBackground" Color="#FF141418" />
+            <SolidColorBrush x:Key="SettingsExpanderBorderBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="SegmentedBackground" Color="#FF111114" />
+            <SolidColorBrush x:Key="SegmentedBorderBrush" Color="#FF27272C" />
+            <SolidColorBrush x:Key="SegmentedItemForeground" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="SegmentedItemForegroundPointerOver" Color="#FFECECEF" />
+            <SolidColorBrush x:Key="SegmentedItemBackgroundPointerOver" Color="#FF232329" />
         </ResourceDictionary>
 
         <!-- Clean Light fallback when Light mode is explicitly selected -->
         <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="ObsidianCanvasBrush" Color="#FFF5F7FA" />
-            <SolidColorBrush x:Key="ObsidianSidebarBrush" Color="#FFECEFF4" />
+            <SolidColorBrush x:Key="ObsidianCanvasBrush" Color="#FFF4F4F6" />
+            <SolidColorBrush x:Key="ObsidianSidebarBrush" Color="#FFECECEF" />
             <SolidColorBrush x:Key="ObsidianCardBrush" Color="#FFFFFFFF" />
             <SolidColorBrush x:Key="ObsidianCardSolidBrush" Color="#FFFFFFFF" />
-            <SolidColorBrush x:Key="ObsidianCardInnerBrush" Color="#FFF1F4F8" />
-            <SolidColorBrush x:Key="ObsidianHoverBrush" Color="#FFE5EAF2" />
-            <SolidColorBrush x:Key="ObsidianBorderBrush" Color="#16000000" />
-            <SolidColorBrush x:Key="ObsidianTopHighlightBrush" Color="#33FFFFFF" />
-            <SolidColorBrush x:Key="ObsidianTextPrimaryBrush" Color="#FF11141C" />
-            <SolidColorBrush x:Key="ObsidianTextSecondaryBrush" Color="#FF5A6376" />
-            <SolidColorBrush x:Key="ObsidianToggleOffTrackBrush" Color="#FFD3DAE6" />
-            <SolidColorBrush x:Key="ObsidianToggleOffThumbBrush" Color="#FF4B5563" />
+            <SolidColorBrush x:Key="ObsidianCardInnerBrush" Color="#FFF1F1F4" />
+            <SolidColorBrush x:Key="ObsidianHoverBrush" Color="#FFE4E4E8" />
+            <SolidColorBrush x:Key="ObsidianBorderBrush" Color="#FFD4D4D8" />
+            <SolidColorBrush x:Key="ObsidianTopHighlightBrush" Color="#FFA1A1AA" />
+            <SolidColorBrush x:Key="ObsidianTextPrimaryBrush" Color="#FF18181B" />
+            <SolidColorBrush x:Key="ObsidianTextSecondaryBrush" Color="#FF52525B" />
+            <SolidColorBrush x:Key="ObsidianToggleOffTrackBrush" Color="#FFD4D4D8" />
+            <SolidColorBrush x:Key="ObsidianToggleOffThumbBrush" Color="#FF52525B" />
 
-            <SolidColorBrush x:Key="GaugeTrackBrush" Color="#18000000" />
-            <SolidColorBrush x:Key="ChartGridBrush" Color="#12000000" />
-            <SolidColorBrush x:Key="ZoneOffBrush" Color="#1A000000" />
+            <SolidColorBrush x:Key="GaugeTrackBrush" Color="#FFE4E4E7" />
+            <SolidColorBrush x:Key="ChartGridBrush" Color="#FFE4E4E7" />
+            <SolidColorBrush x:Key="ZoneOffBrush" Color="#FFD4D4D8" />
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="HighContrast">
@@ -122,87 +118,85 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <!-- Mutable runtime accent brushes (default: Monochrome / Mono; updated live by AccentThemeService) -->
-    <SolidColorBrush x:Key="AppAccentBrush" Color="#FFF3F4F6" />
+    <!-- Mutable runtime accent brushes updated in place by AccentThemeService (default: Mono #ECECEF / #121215) -->
+    <SolidColorBrush x:Key="AppAccentBrush" Color="#FFECECEF" />
     <SolidColorBrush x:Key="AppAccentHoverBrush" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#1FF3F4F6" />
-    <SolidColorBrush x:Key="AppAccentGlowBrush" Color="#3DF3F4F6" />
-    <SolidColorBrush x:Key="AppAccentContrastBrush" Color="#FF07080B" />
+    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#1AECECEF" />
+    <SolidColorBrush x:Key="AppAccentGlowBrush" Color="#3DECECEF" />
+    <SolidColorBrush x:Key="AppAccentContrastBrush" Color="#FF121215" />
 
-    <!-- Mutable WinUI accent brush overrides synced by AccentThemeService -->
-    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FFECECEF" />
     <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#D8F3F4F6" />
-    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#D8ECECEF" />
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FFECECEF" />
     <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FFF3F4F6" />
-    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF07080B" />
-    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF07080B" />
-    <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="#FF07080B" />
+    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FFECECEF" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF121215" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF121215" />
+    <SolidColorBrush x:Key="TextOnAccentFillColorSelectedTextBrush" Color="#FF121215" />
 
-    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FFECECEF" />
     <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#D8F3F4F6" />
-    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF07080B" />
-    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF07080B" />
-    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF07080B" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#D8ECECEF" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF121215" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF121215" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF121215" />
 
-    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FFECECEF" />
     <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#D8F3F4F6" />
-    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#D8ECECEF" />
+    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FFECECEF" />
     <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#D8F3F4F6" />
+    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#D8ECECEF" />
 
-    <SolidColorBrush x:Key="ProgressBarForeground" Color="#FFF3F4F6" />
-    <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFF3F4F6" />
-    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1FF3F4F6" />
-    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#3DF3F4F6" />
-    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="ProgressBarForeground" Color="#FFECECEF" />
+    <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFECECEF" />
+    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#1AECECEF" />
+    <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#3DECECEF" />
+    <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFECECEF" />
     <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="NavigationViewItemIconForegroundSelected" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="NavigationViewItemIconForegroundSelected" Color="#FFECECEF" />
     <SolidColorBrush x:Key="NavigationViewItemIconForegroundSelectedPointerOver" Color="#FFFFFFFF" />
 
-    <SolidColorBrush x:Key="SegmentedItemBackgroundSelected" Color="#FFF3F4F6" />
+    <SolidColorBrush x:Key="SegmentedItemBackgroundSelected" Color="#FFECECEF" />
     <SolidColorBrush x:Key="SegmentedItemBackgroundSelectedPointerOver" Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="SegmentedItemBackgroundSelectedPressed" Color="#D8F3F4F6" />
-    <SolidColorBrush x:Key="SegmentedItemForegroundSelected" Color="#FF07080B" />
-    <SolidColorBrush x:Key="SegmentedItemForegroundSelectedPointerOver" Color="#FF07080B" />
-    <SolidColorBrush x:Key="SegmentedItemForegroundSelectedPressed" Color="#FF07080B" />
+    <SolidColorBrush x:Key="SegmentedItemBackgroundSelectedPressed" Color="#D8ECECEF" />
+    <SolidColorBrush x:Key="SegmentedItemForegroundSelected" Color="#FF121215" />
+    <SolidColorBrush x:Key="SegmentedItemForegroundSelectedPointerOver" Color="#FF121215" />
+    <SolidColorBrush x:Key="SegmentedItemForegroundSelectedPressed" Color="#FF121215" />
 
-    <!-- Semantic thermal & power status dots -->
-    <SolidColorBrush x:Key="ThermalCoolBrush" Color="#FF22C55E" />
-    <SolidColorBrush x:Key="ThermalWarmBrush" Color="#FFF59E0B" />
-    <SolidColorBrush x:Key="ThermalHotBrush" Color="#FFEF4444" />
+    <!-- Thermal chart threshold tokens (Charts Only: <65 Green, 65-82 Yellow, >82 Red) & power status -->
+    <SolidColorBrush x:Key="ThermalCoolBrush" Color="#FF4ADE80" />
+    <SolidColorBrush x:Key="ThermalWarmBrush" Color="#FFFACC15" />
+    <SolidColorBrush x:Key="ThermalHotBrush" Color="#FFF87171" />
 
-    <!-- Temperature scale tokens -->
-    <Color x:Key="TemperatureCoolColor">#22C55E</Color>
-    <Color x:Key="TemperatureWarmColor">#F59E0B</Color>
-    <Color x:Key="TemperatureHotColor">#F59E0B</Color>
-    <Color x:Key="TemperatureCriticalColor">#EF4444</Color>
+    <Color x:Key="TemperatureCoolColor">#4ADE80</Color>
+    <Color x:Key="TemperatureWarmColor">#FACC15</Color>
+    <Color x:Key="TemperatureHotColor">#FACC15</Color>
+    <Color x:Key="TemperatureCriticalColor">#F87171</Color>
 
-    <!-- Layout dimensions & font -->
+    <!-- Layout dimensions & crisp desktop geometry -->
     <FontFamily x:Key="AppFontFamily">Inter, Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="AppDisplayFontFamily">Inter, Segoe UI Variable Display, Segoe UI</FontFamily>
-    <x:Double x:Key="PageMaxWidth">1040</x:Double>
-    <Thickness x:Key="PagePadding">32,24,32,36</Thickness>
-    <x:Double x:Key="SectionSpacing">20</x:Double>
+    <x:Double x:Key="PageMaxWidth">1000</x:Double>
+    <Thickness x:Key="PagePadding">28,24,28,32</Thickness>
+    <x:Double x:Key="SectionSpacing">18</x:Double>
 
-    <!-- Layered Obsidian Card with hairline border -->
+    <!-- Flat Charcoal Card with crisp 1px border (10px radius) -->
     <Style x:Key="CardStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource ObsidianCardBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="20" />
     </Style>
 
-    <!-- Grouped settings list container (1 card with hairline row dividers) -->
+    <!-- Grouped settings list container (1 flat 10px card with 1px hairline row dividers) -->
     <Style x:Key="GroupedCardStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource ObsidianCardBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="0" />
     </Style>
 
@@ -220,46 +214,60 @@
         <Setter Property="CornerRadius" Value="0" />
     </Style>
 
-    <!-- Hairline divider inside grouped cards -->
+    <!-- 1px hairline divider inside grouped cards -->
     <Style x:Key="HairlineDividerStyle" TargetType="Border">
         <Setter Property="Height" Value="1" />
         <Setter Property="Background" Value="{ThemeResource ObsidianBorderBrush}" />
     </Style>
 
-    <!-- Inset dark container (sparklines, keyboard preview, icon tiles) -->
+    <!-- Flat inset container (8px radius: sparklines, keyboard preview, icon tiles) -->
     <Style x:Key="InsetContainerStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource ObsidianCardInnerBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="8" />
     </Style>
 
-    <!-- Pill badge for status readouts (e.g. header System temp · Power) -->
+    <!-- Compact status pill (7px radius) -->
     <Style x:Key="StatusPillStyle" TargetType="Border">
         <Setter Property="Background" Value="{ThemeResource ObsidianCardSolidBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="7" />
         <Setter Property="Padding" Value="12,6" />
     </Style>
 
-    <!-- Soft accent tag badge (e.g. CPU / GPU / active mode pill) -->
+    <!-- Small accent tag (6px radius) -->
     <Style x:Key="AccentTagStyle" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource AppAccentSoftBrush}" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Padding" Value="8,3" />
     </Style>
 
-    <!-- Inset segmented control styling -->
+    <!-- Accessible 36x36 stepper button (- / +) paired with range sliders -->
+    <Style x:Key="StepperButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Background" Value="{ThemeResource ObsidianCardInnerBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{ThemeResource ObsidianTextPrimaryBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Flat inset segmented control (8px radius, 4px padding) -->
     <Style TargetType="toolkit:Segmented">
         <Setter Property="Background" Value="{ThemeResource ObsidianCardInnerBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
-        <Setter Property="Padding" Value="3" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="4" />
     </Style>
 
-    <!-- Color swatch & zone button -->
+    <!-- Color swatch button -->
     <Style x:Key="ColorButtonStyle" TargetType="Button">
         <Setter Property="Padding" Value="0" />
         <Setter Property="BorderBrush" Value="{ThemeResource ObsidianTopHighlightBrush}" />
@@ -342,7 +350,7 @@
 
     <Style x:Key="CardTitleStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="14.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{ThemeResource ObsidianTextPrimaryBrush}" />
     </Style>
@@ -353,7 +361,7 @@
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="CharacterSpacing" Value="80" />
         <Setter Property="Foreground" Value="{ThemeResource ObsidianTextSecondaryBrush}" />
-        <Setter Property="Margin" Value="4,18,0,6" />
+        <Setter Property="Margin" Value="2,16,0,6" />
     </Style>
 
     <Style x:Key="CaptionMutedStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
@@ -363,17 +371,17 @@
 
     <Style x:Key="HeroTempStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppDisplayFontFamily}" />
-        <Setter Property="FontSize" Value="48" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="44" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="CharacterSpacing" Value="-20" />
-        <Setter Property="LineHeight" Value="54" />
+        <Setter Property="LineHeight" Value="50" />
         <Setter Property="Foreground" Value="{ThemeResource ObsidianTextPrimaryBrush}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
     <Style x:Key="FanRpmHeroStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppDisplayFontFamily}" />
-        <Setter Property="FontSize" Value="34" />
+        <Setter Property="FontSize" Value="32" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="CharacterSpacing" Value="-15" />
         <Setter Property="Foreground" Value="{ThemeResource ObsidianTextPrimaryBrush}" />
@@ -382,7 +390,7 @@
 
     <Style x:Key="FanRpmCompactStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource AppDisplayFontFamily}" />
-        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontSize" Value="24" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="CharacterSpacing" Value="-10" />
         <Setter Property="Foreground" Value="{ThemeResource ObsidianTextPrimaryBrush}" />

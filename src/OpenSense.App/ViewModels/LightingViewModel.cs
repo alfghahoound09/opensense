@@ -285,6 +285,12 @@ public sealed partial class LightingViewModel : ObservableObject
 
     public string SpeedText => ((int)Math.Round(Speed)).ToString(CultureInfo.CurrentCulture);
 
+    [RelayCommand]
+    private void StepSpeedDown() => Speed = Math.Max(SpeedMinimum, Math.Round(Speed) - 1);
+
+    [RelayCommand]
+    private void StepSpeedUp() => Speed = Math.Min(SpeedMaximum, Math.Round(Speed) + 1);
+
     /// <summary>The directions this light's effects move in.</summary>
     [ObservableProperty]
     public partial IReadOnlyList<LightingDirection> DirectionValues { get; set; } = [];

@@ -52,10 +52,14 @@
             <Border Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="10">
                     <toolkit:Segmented
+                        x:Name="CoolingModeSegmented"
                         HorizontalAlignment="Stretch"
                         IsEnabled="{x:Bind Fans.HasFans, Mode=OneWay}"
-                        ItemsSource="{x:Bind vm:FanControlViewModel.ModeNames}"
-                        SelectedIndex="{x:Bind Fans.ModeIndex, Mode=TwoWay}" />
+                        SelectedIndex="{x:Bind Fans.ModeIndex, Mode=TwoWay}">
+                        <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.AutoModeName}" />
+                        <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.MaxModeName}" />
+                        <toolkit:SegmentedItem Content="{x:Bind vm:FanControlViewModel.CustomModeName}" />
+                    </toolkit:Segmented>
                     <TextBlock
                         Style="{StaticResource CaptionMutedStyle}"
                         Text="{x:Bind Fans.ModeDescription, Mode=OneWay}"
@@ -98,8 +102,8 @@
                                 </StackPanel>
                                 <Grid
                                     Grid.Column="1"
-                                    Width="120"
-                                    Height="120"
+                                    Width="96"
+                                    Height="96"
                                     VerticalAlignment="Center">
                                     <controls:FanRotor
                                         Boost="{x:Bind CapacityPercent, Mode=OneWay}"
@@ -111,7 +115,7 @@
                                         Background="{ThemeResource ObsidianCardInnerBrush}"
                                         BorderBrush="{ThemeResource ObsidianBorderBrush}"
                                         BorderThickness="1"
-                                        CornerRadius="8">
+                                        CornerRadius="6">
                                         <TextBlock
                                             FontSize="11"
                                             FontWeight="SemiBold"
@@ -178,14 +182,33 @@
                                             Text="{x:Bind PercentText, Mode=OneWay}"
                                             Typography.NumeralAlignment="Tabular" />
                                     </Grid>
-                                    <Slider
-                                        Maximum="100"
-                                        Minimum="0"
-                                        SmallChange="10"
-                                        StepFrequency="10"
-                                        TickFrequency="10"
-                                        TickPlacement="Outside"
-                                        Value="{x:Bind Percent, Mode=TwoWay}" />
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button
+                                            Command="{x:Bind StepDownCommand}"
+                                            Style="{StaticResource StepperButtonStyle}">
+                                            <FontIcon FontSize="12" Glyph="&#xE738;" />
+                                        </Button>
+                                        <Slider
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            SmallChange="10"
+                                            StepFrequency="10"
+                                            TickPlacement="None"
+                                            Value="{x:Bind Percent, Mode=TwoWay}" />
+                                        <Button
+                                            Grid.Column="2"
+                                            Command="{x:Bind StepUpCommand}"
+                                            Style="{StaticResource StepperButtonStyle}">
+                                            <FontIcon FontSize="12" Glyph="&#xE710;" />
+                                        </Button>
+                                    </Grid>
                                 </StackPanel>
                                 <ContentControl
                                     HorizontalContentAlignment="Stretch"

@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Brushes;
-using Microsoft.Graphics.Canvas.Effects;
 using Microsoft.Graphics.Canvas.Geometry;
 using Microsoft.Graphics.Canvas.UI.Xaml;
 using Microsoft.UI;
@@ -12,6 +11,7 @@ using OpenSense.App.ViewModels;
 using OpenSense.Core.Hardware;
 using OpenSense.Core.Lighting;
 using Windows.Foundation;
+using Windows.System;
 using Windows.UI;
 
 namespace OpenSense.App.Controls;
@@ -67,6 +67,9 @@ public sealed partial class KeyboardPreview : CanvasElement
 
     public KeyboardPreview()
     {
+        IsTabStop = true;
+        UseSystemFocusVisuals = true;
+        KeyDown += OnKeyDown;
         Loaded += (_, _) =>
         {
             App.Current.WindowVisibilityChanged += UpdateTicking;
@@ -122,6 +125,29 @@ public sealed partial class KeyboardPreview : CanvasElement
         {
             _hoveredZone = -1;
             Invalidate();
+        }
+    }
+
+    private void OnKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (Source is not { HasZones: true } vm || vm.Zones.Count <= 1)
+            return;
+        var count = vm.Zones.Count;
+        switch (e.Key)
+        {
+            case VirtualKey.Left:
+                vm.SelectZoneFromPreview(vm.SelectedZoneIndex <= 0 ? count - 1 : vm.SelectedZoneIndex - 1);
+                e.Handled = true;
+                break;
+            case VirtualKey.Right:
+                vm.SelectZoneFromPreview(vm.SelectedZoneIndex < 0 ? 0 : (vm.SelectedZoneIndex + 1) % count);
+                e.Handled = true;
+                break;
+            case VirtualKey.Enter:
+            case VirtualKey.Space:
+                vm.SelectZoneFromPreview(vm.SelectedZoneIndex < 0 ? 0 : vm.SelectedZoneIndex);
+                e.Handled = true;
+                break;
         }
     }
 
@@ -286,45 +312,21 @@ public sealed partial class KeyboardPreview : CanvasElement
 
         var isOff = vm.BrightnessFraction <= 0;
         var keyFill = IsLight
-            ? (isOff ? Color.FromArgb(0xFF, 0xE6, 0xEA, 0xF1) : Color.FromArgb(0xFF, 0xF8, 0xFA, 0xFC))
-            : (isOff ? Color.FromArgb(0xFF, 0x16, 0x1A, 0x24) : Color.FromArgb(0xFF, 0x14, 0x18, 0x21));
+            ? (isOff ? Color.FromArgb(0xFF, 0xE4, 0xE4, 0xE7) : Color.FromArgb(0xFF, 0xFA, 0xFA, 0xFB))
+            : Color.FromArgb(0xFF, 0x18, 0x18, 0x1C);
         var neutralStroke = IsLight
-            ? Color.FromArgb(0xFF, 0xC6, 0xCE, 0xDC)
-            : Color.FromArgb(0xFF, 0x25, 0x2B, 0x38);
-        var strokeWidth = (float)Math.Clamp(unit * 0.055, 1.1, 1.65);
+            ? Color.FromArgb(0xFF, 0xC8, 0xC8, 0xD0)
+            : Color.FromArgb(0xFF, 0x2A, 0x2A, 0x32);
+        const float strokeWidth = 1.2f;
+
+        // Flat Charcoal Dark keycaps (#18181C fill, crisp 1.2px zone-coloured stroke; zero blurred glow).
+        session.FillGeometry(shapes, keyFill);
+        session.DrawGeometry(shapes, neutralStroke, strokeWidth);
 
         if (!isOff)
         {
             using var light = LightBrush(session, vm, zones, edges, bounds, originX, unit, _clock.Elapsed.TotalSeconds);
-
-            // 1. Soft blurred ambient under-glow behind the keyboard blending the zone colours (scales with brightness).
-            using var glowSource = new CanvasCommandList(session);
-            using (var ds = glowSource.CreateDrawingSession())
-                ds.FillGeometry(shapes, light);
-            using var glowBlur = new GaussianBlurEffect
-            {
-                Source = glowSource,
-                BlurAmount = (float)(unit * 0.85),
-                BorderMode = EffectBorderMode.Soft,
-            };
-            var glowOpacity = (float)((IsLight ? 0.30 : 0.62) * vm.BrightnessFraction);
-            using var fadedGlow = new OpacityEffect { Source = glowBlur, Opacity = glowOpacity };
-            session.DrawImage(fadedGlow);
-
-            // 2. Dark keycap body (#141821) + neutral base stroke (#252B38) for off zones.
-            session.FillGeometry(shapes, keyFill);
-            session.DrawGeometry(shapes, neutralStroke, strokeWidth);
-
-            // 3. Subtle interior tint on lit keycaps + bright zone-coloured keycap borders.
-            using var keyTint = new OpacityEffect { Source = glowSource, Opacity = IsLight ? 0.20f : 0.16f };
-            session.DrawImage(keyTint);
             session.DrawGeometry(shapes, light, strokeWidth);
-        }
-        else
-        {
-            // Brightness Off: muted neutral keycaps (#161A24 fill, #252B38 stroke), zero glow.
-            session.FillGeometry(shapes, keyFill);
-            session.DrawGeometry(shapes, neutralStroke, strokeWidth);
         }
 
         // Subtle hover affordance on clickable multi-zone keyboards.
@@ -332,18 +334,16 @@ public sealed partial class KeyboardPreview : CanvasElement
             && !(vm.IsStatic && hovered == vm.SelectedZoneIndex))
         {
             var hoverRect = ZoneRect(hovered, bounds, edges, originX, originY, unit);
-            var hoverStroke = IsLight ? Color.FromArgb(0x38, 0x11, 0x14, 0x1C) : Color.FromArgb(0x38, 0xF3, 0xF4, 0xF6);
-            session.DrawRoundedRectangle(hoverRect, 8, 8, hoverStroke, 1f);
+            var hoverStroke = IsLight ? Color.FromArgb(0xFF, 0xA1, 0xA1, 0xAA) : Color.FromArgb(0xFF, 0x3A, 0x3A, 0x42);
+            session.DrawRoundedRectangle(hoverRect, 6, 6, hoverStroke, 1f);
         }
 
         // Dashed accent outline around the active selected zone in static multi-zone mode.
         if (vm.IsStatic && vm.HasZones && vm.SelectedZoneIndex is >= 0 and var selected && selected < zones)
         {
             var rect = ZoneRect(selected, bounds, edges, originX, originY, unit);
-            var tint = Color.FromArgb(0x14, Accent.R, Accent.G, Accent.B);
-            session.FillRoundedRectangle(rect, 8, 8, tint);
             using var dashStyle = new CanvasStrokeStyle { DashStyle = CanvasDashStyle.Dash, LineJoin = CanvasLineJoin.Round };
-            session.DrawRoundedRectangle(rect, 8, 8, Accent, 1.5f, dashStyle);
+            session.DrawRoundedRectangle(rect, 6, 6, Accent, 1.5f, dashStyle);
         }
     }
 

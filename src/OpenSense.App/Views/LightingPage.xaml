@@ -12,10 +12,10 @@
     <Page.Resources>
         <DataTemplate x:Key="SwatchTemplate" x:DataType="wui:Color">
             <Button
-                Width="26"
-                Height="26"
+                Width="28"
+                Height="28"
                 Click="OnSwatchClick"
-                CornerRadius="13"
+                CornerRadius="14"
                 Style="{StaticResource ColorButtonStyle}"
                 Tag="{x:Bind}">
                 <Button.Background>
@@ -146,13 +146,10 @@
                         </StackPanel>
                     </Grid>
 
-                    <!-- 2. Interactive Keyboard Inset (#0A0C10, rounded 12px) -->
+                    <!-- 2. Flat Inset Keyboard Preview (#111114, 1px #27272C border, 8px radius, zero glow) -->
                     <Border
                         Padding="14,12"
-                        Background="{ThemeResource ObsidianCardInnerBrush}"
-                        BorderBrush="#0CFFFFFF"
-                        BorderThickness="1"
-                        CornerRadius="12">
+                        Style="{StaticResource InsetContainerStyle}">
                         <Grid>
                             <controls:KeyboardPreview
                                 Height="186"
@@ -432,13 +429,33 @@
                                         Text="{x:Bind ViewModel.SpeedText, Mode=OneWay}"
                                         Typography.NumeralAlignment="Tabular" />
                                 </Grid>
-                                <Slider
-                                    AutomationProperties.Name="{x:Bind vm:LightingViewModel.SpeedLabel}"
-                                    Maximum="{x:Bind ViewModel.SpeedMaximum, Mode=OneWay}"
-                                    Minimum="{x:Bind ViewModel.SpeedMinimum, Mode=OneWay}"
-                                    StepFrequency="1"
-                                    TickPlacement="None"
-                                    Value="{x:Bind ViewModel.Speed, Mode=TwoWay}" />
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button
+                                        Command="{x:Bind ViewModel.StepSpeedDownCommand}"
+                                        Style="{StaticResource StepperButtonStyle}">
+                                        <FontIcon FontSize="12" Glyph="&#xE738;" />
+                                    </Button>
+                                    <Slider
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{x:Bind vm:LightingViewModel.SpeedLabel}"
+                                        Maximum="{x:Bind ViewModel.SpeedMaximum, Mode=OneWay}"
+                                        Minimum="{x:Bind ViewModel.SpeedMinimum, Mode=OneWay}"
+                                        StepFrequency="1"
+                                        TickPlacement="None"
+                                        Value="{x:Bind ViewModel.Speed, Mode=TwoWay}" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Command="{x:Bind ViewModel.StepSpeedUpCommand}"
+                                        Style="{StaticResource StepperButtonStyle}">
+                                        <FontIcon FontSize="12" Glyph="&#xE710;" />
+                                    </Button>
+                                </Grid>
                             </StackPanel>
                         </StackPanel>
 

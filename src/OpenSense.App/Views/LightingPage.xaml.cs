@@ -9,9 +9,9 @@ namespace OpenSense.App.Views;
 
 public sealed partial class LightingPage : Page
 {
-    private static readonly SolidColorBrush InactivePillBg = new(Color.FromArgb(0xFF, 0x0A, 0x0C, 0x10));
-    private static readonly SolidColorBrush InactivePillFg = new(Color.FromArgb(0xFF, 0x8A, 0x93, 0xA6));
-    private static readonly SolidColorBrush InactivePillBorder = new(Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF));
+    private static readonly SolidColorBrush InactivePillBg = new(Color.FromArgb(0xFF, 0x11, 0x11, 0x14));
+    private static readonly SolidColorBrush InactivePillFg = new(Color.FromArgb(0xFF, 0xA1, 0xA1, 0xAA));
+    private static readonly SolidColorBrush InactivePillBorder = new(Color.FromArgb(0xFF, 0x27, 0x27, 0x2C));
 
     private bool _fillingDevices;
 

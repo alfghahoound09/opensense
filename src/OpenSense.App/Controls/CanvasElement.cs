@@ -74,23 +74,23 @@ public abstract partial class CanvasElement : UserControl
 
     private void OnAccentThemeChanged() => DispatcherQueue.TryEnqueue(Invalidate);
 
-    // Theme-aware colours matching the Deep Dark Obsidian tokens and Light fallback.
+    // Theme-aware colours matching Neutral Charcoal Dark tokens and Light fallback.
     protected bool IsLight => ActualTheme == ElementTheme.Light;
 
-    protected Color TextPrimary => IsLight ? Color.FromArgb(0xFF, 0x11, 0x14, 0x1C) : Color.FromArgb(0xFF, 0xF3, 0xF4, 0xF6);
+    protected Color TextPrimary => IsLight ? Color.FromArgb(0xFF, 0x18, 0x18, 0x1B) : Color.FromArgb(0xFF, 0xEC, 0xEC, 0xEF);
 
-    protected Color TextSecondary => IsLight ? Color.FromArgb(0xFF, 0x5A, 0x63, 0x76) : Color.FromArgb(0xFF, 0x8A, 0x93, 0xA6);
+    protected Color TextSecondary => IsLight ? Color.FromArgb(0xFF, 0x52, 0x52, 0x5B) : Color.FromArgb(0xFF, 0xA1, 0xA1, 0xAA);
 
-    protected Color TextTertiary => IsLight ? Color.FromArgb(0x99, 0x5A, 0x63, 0x76) : Color.FromArgb(0x80, 0x8A, 0x93, 0xA6);
+    protected Color TextTertiary => IsLight ? Color.FromArgb(0x99, 0x52, 0x52, 0x5B) : Color.FromArgb(0x80, 0xA1, 0xA1, 0xAA);
 
-    protected Color Track => IsLight ? Color.FromArgb(0x18, 0, 0, 0) : Color.FromArgb(0xFF, 0x1E, 0x23, 0x30);
+    protected Color Track => IsLight ? Color.FromArgb(0xFF, 0xE4, 0xE4, 0xE7) : Color.FromArgb(0xFF, 0x23, 0x23, 0x29);
 
-    protected Color GridLine => IsLight ? Color.FromArgb(0x14, 0, 0, 0) : Color.FromArgb(0x12, 0xFF, 0xFF, 0xFF);
+    protected Color GridLine => IsLight ? Color.FromArgb(0xFF, 0xE4, 0xE4, 0xE7) : Color.FromArgb(0xFF, 0x27, 0x27, 0x2C);
 
-    /// <summary>Active OpenSense accent preset colour (Mono adapts to dark obsidian ink on Light theme).</summary>
+    /// <summary>Active OpenSense accent preset colour (Mono adapts to charcoal ink on Light theme).</summary>
     protected Color Accent => IsLight && AccentThemeService.Current.Id == AccentThemes.DefaultId
-        ? Color.FromArgb(0xFF, 0x11, 0x14, 0x1C)
+        ? Color.FromArgb(0xFF, 0x18, 0x18, 0x1B)
         : AccentThemeService.CurrentAccentColor;
 
-    protected Color Surface => IsLight ? Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0xFF, 0x11, 0x14, 0x1C);
+    protected Color Surface => IsLight ? Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF) : Color.FromArgb(0xFF, 0x18, 0x18, 0x1C);
 }

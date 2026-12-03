@@ -20,15 +20,19 @@ public sealed class AccentThemeTests
     }
 
     [Fact]
-    public void Preset_tokens_match_obsidian_design_system()
+    public void Preset_tokens_match_charcoal_dark_design_system()
     {
-        Assert.Equal(new ThemeRgba(0xFF, 0xF3, 0xF4, 0xF6), AccentThemes.Monochrome.Accent);
-        Assert.Equal(new ThemeRgba(0xFF, 0x07, 0x08, 0x0B), AccentThemes.Monochrome.AccentContrast);
-        Assert.Equal(new ThemeRgba(0xFF, 0xEF, 0x44, 0x44), AccentThemes.Crimson.Accent);
-        Assert.Equal(new ThemeRgba(0xFF, 0xFF, 0xFF, 0xFF), AccentThemes.Crimson.AccentContrast);
+        var darkInk = new ThemeRgba(0xFF, 0x12, 0x12, 0x15);
+        Assert.Equal(new ThemeRgba(0xFF, 0xEC, 0xEC, 0xEF), AccentThemes.Monochrome.Accent);
+        Assert.Equal(darkInk, AccentThemes.Monochrome.AccentContrast);
+        Assert.Equal(new ThemeRgba(0xFF, 0xF8, 0x71, 0x71), AccentThemes.Crimson.Accent);
+        Assert.Equal(darkInk, AccentThemes.Crimson.AccentContrast);
         Assert.Equal(new ThemeRgba(0xFF, 0x38, 0xBD, 0xF8), AccentThemes.Cyan.Accent);
-        Assert.Equal(new ThemeRgba(0xFF, 0x10, 0xB9, 0x81), AccentThemes.Emerald.Accent);
-        Assert.Equal(new ThemeRgba(0xFF, 0x8B, 0x5C, 0xF6), AccentThemes.Violet.Accent);
+        Assert.Equal(darkInk, AccentThemes.Cyan.AccentContrast);
+        Assert.Equal(new ThemeRgba(0xFF, 0x34, 0xD3, 0x99), AccentThemes.Emerald.Accent);
+        Assert.Equal(darkInk, AccentThemes.Emerald.AccentContrast);
+        Assert.Equal(new ThemeRgba(0xFF, 0xA7, 0x8B, 0xFA), AccentThemes.Violet.Accent);
+        Assert.Equal(darkInk, AccentThemes.Violet.AccentContrast);
     }
 
     [Theory]
